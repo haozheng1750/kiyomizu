@@ -677,7 +677,6 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
 #v .v-set .v-stop{min-height:58px}
 #v .v-stop .v-icon{width:34px;height:38px}
 #v .v-glyph{display:grid;place-items:center;width:32px;height:32px;background:#e6e8d8;color:#526543;font:600 17px var(--serif);border-radius:50%}
-#v .v-set:nth-child(4) .v-glyph{color:#8c422e;background:#f3e1ce}
 #v[data-view=inside]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:none;border-radius:0;background:#24160f;color:white}
 #v[data-view=inside] #v-body{height:100%;overflow:hidden}
 #v[data-view=inside] .v-head{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(#190f0acf,transparent);border:0;pointer-events:none;text-shadow:0 1px 8px #28140c;padding-top:max(env(safe-area-inset-top),19px)}
@@ -686,12 +685,12 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
 #v[data-view=inside] #v-close:after{content:'离店'}
 .v-room,.v-room canvas{width:100%;height:100%;position:relative;touch-action:none}
 .v-room canvas{cursor:grab}
-.v-ins-note,.v-nav,#v-caminfo,#v-poses{border-radius:24px;background:#211710cc;border:1px solid #ffe9c34f;color:white;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 14px;text-align:center}
+.v-ins-note,.v-nav,#v-caminfo{border-radius:24px;background:#211710cc;border:1px solid #ffe9c34f;color:white;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 14px;text-align:center}
 .v-ins-note{position:absolute;top:max(13%,91px);left:50%;transform:translateX(-50%);pointer-events:none;font-size:13px;width:max-content;max-width:92%}
 .v-nav{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:5px 7px;gap:6px}
 .v-nav span{font:500 12px system-ui;color:#f2dfbf;white-space:nowrap;padding:0 6px}
-.v-nav button,#v-poses button{font-size:14px;border-radius:22px;padding:10px 14px}
-.v-nav button:hover,#v-poses button:hover{background:#fff3}
+.v-nav button{font-size:14px;border-radius:22px;padding:10px 14px}
+.v-nav button:hover{background:#fff3}
 .v-quotes{background:#f3ebd9;border-radius:0 12px 12px 0;padding:14px 16px;border-left:3px solid var(--r)}
 #v .v-quotes h3{font-size:18px;letter-spacing:.015em;line-height:1.57}
 #v .v-quotes p{margin-top:11px;font-size:14px}
@@ -702,7 +701,7 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
 #v[data-view=weather] canvas{object-fit:cover;pointer-events:none}
 .v-skyset{display:flex;gap:6px}
 .v-skyset button{flex:1;padding:9px 5px;background:#f3ebda;font:500 14px system-ui;border-radius:7px}
-.v-skyset button[aria-pressed=true],#v-poses button[aria-pressed=true]{background:#963f29;color:#fff8ed}
+.v-skyset button[aria-pressed=true]{background:#963f29;color:#fff8ed}
 #v-now{color:#93422a;font:600 21px Georgia}
 #v[data-view=snapshot]{width:min(890px,95vw)}
 .v-snapshot{display:flex;align-items:center;flex-direction:column;gap:10px;padding:14px 19px 19px}
@@ -733,9 +732,7 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
 .v-cambar button{font-size:24px;background:#23160999;width:39px;height:39px;border-radius:50%}
 #v-camgo{border:3px solid white;background:#fff;width:65px;height:65px;box-shadow:inset 0 0 0 4px #543728,0 2px 22px #2310054d}
 #v-camgo:active{background:#ffe1a4}
-#v-poses{display:flex;padding:3px;gap:4px}
 #v-caminfo{padding:4px 13px;font-size:12px}
-#v-count{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:500 90px Georgia;text-shadow:0 5px 24px #190d02}
 @media(max-width:1060px){
  #v-sora{top:max(83px,calc(env(safe-area-inset-top) + 59px));right:3.2vw;left:auto}
 }
@@ -774,18 +771,26 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
  .v-cambase{width:auto;bottom:10px;top:80px;right:16px;justify-content:center}
  .v-cambar{flex-direction:column;gap:11px}
  #v-caminfo{display:none}
- #v-poses,#v-sunpause{position:fixed;bottom:10px;left:50%;transform:translateX(-50%)}
+ #v-sunpause{position:fixed;bottom:10px;left:50%;transform:translateX(-50%)}
 }
 @media(max-width:540px){
  .hint{width:91vw;font-size:11px;line-height:1.6}
  #v-spots button.v-marker,#v-aim{font-size:13px;padding:7px 12px}
  .v-cambase{gap:8px}
- #v-poses{padding:2px}
- #v-poses button{padding:7px 13px;font-size:13px}
+
 }
 #kyo-stage:not(.begun) #v-spots button.v-marker{font-size:12px;min-height:34px;background:#241c16b8}
 #kyo-stage:not(.begun) #v-spots button.v-marker i{opacity:.7}
-@media(min-width:781px){#v[data-view=index] .v-set:nth-child(2){grid-column:2;grid-row:1}#v[data-view=index] .v-set:nth-child(3){grid-row:2;grid-column:1}#v[data-view=index] .v-set:nth-child(4){grid-column:2;grid-row:2}}
+@media(min-width:781px){
+ #v .v-set:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+ #v .v-set:last-child h3{grid-column:1/-1}
+ #v .v-set:last-child .v-stop{gap:3px}
+}
+@media(min-width:781px) and (max-width:940px){
+ #v .v-set:last-child .v-glyph{display:none}
+ #v .v-set:last-child .v-stop{gap:0}
+ #v .v-set:last-child .v-go{padding-inline:8px}
+}
 
 </style>
 </head>
@@ -955,8 +960,8 @@ h1 small{display:inline-block;font:500 12px/1.4 "Hiragino Mincho ProN","Yu Minch
 <button type="button" id="v-sora" class="pill" aria-label="四季与天气"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></svg><span id="v-clock"></span><span id="v-season"></span></button>
 <section id="v-finder" aria-label="摄影模式" hidden>
  <div id="v-camhead"><b></b><small></small></div><button id="v-camexit" class="pill">退出取景</button>
- <div id="v-grid"></div><strong id="v-count"></strong>
- <div class="v-cambase"><div id="v-poses"><button data-pose="rest">自然</button><button data-pose="wave">挥手</button><button data-pose="peace">比耶</button></div>
+ <div id="v-grid"></div>
+ <div class="v-cambase">
  <button id="v-sunpause" class="pill">暂停日落</button>
  <div class="v-cambar"><button id="v-lensout" aria-label="缩小取景">−</button><button id="v-camgo" aria-label="按下快门"></button><button id="v-lensin" aria-label="放大取景">＋</button></div>
  <span id="v-caminfo"></span></div>
@@ -4014,31 +4019,6 @@ function avatar(a,phase,walk){
       stroke([at(q,.507,zz),at(q+.005*sw,.448,zz-.004)],.008,c)
     }
   }
-  // Three small, recognisable details carried into the souvenir portrait.
-  if(a.souvenir==='camera'){
-    for(const s of [-1,1])stroke([at(s*.132,.862,.1),at(s*.145,.819,.16),at(s*.108,.66,.194)],.013,web);
-    box(0,.644,.193,.26,.151,.092,'#333038');
-    box(0,.706,.193,.266,.031,.098,'#cfbb95');
-    box(-.07,.737,.197,.059,.029,.047,'#333038');
-    box(.09,.653,.245,.057,.113,.026,web);
-    for(const [z,r,m] of [[.232,.069,brass],[.25,.062,rim],[.272,.049,'#242236'],[.284,.038,'#3c556a']])
-      rod([-.016,.636,z],[-.016,.636,z+.021],r,m,14);
-    ell(-.031,.651,.306,.01,.012,.004,cream,8,4);
-  }else if(a.souvenir==='sketch'){
-    const book=n;
-    stroke([[.124,.818,.123],[0,.682,.169],[-.135,.61,.179]],.011,web);
-    box(-.045,.516,.197,.262,.191,.046,web);
-    box(-.045,.518,.221,.242,.173,.018,cream);
-    for(let i=0;i<7;i++)rod([-.147,.453+i*.022,.178],[-.147,.453+i*.022,.235],.005,brass,6);
-    for(let i=0;i<3;i++){
-      const y=.483+i*.037,w=.072-i*.011;
-      stroke([[-.036-w,y,.232],[-.036,y+.023,.232],[-.036+w,y,.232]],.006,'#ac4834');
-      box(-.036,y-.005,.232,w,.019,.008,'#ad7a53');
-    }
-    rod([.057,.46,.231],[.057,.586,.231],.01,'#446051',7);
-    rod([.057,.586,.231],[.057,.61,.231],.01,brass,7,0);
-    hinge(book,0,1,.119,.809,-.08);
-  }
   if(shoot){
     const start=n;
     // A compact silver-top camera. The finder sits over the right eye.
@@ -4302,16 +4282,6 @@ function avatar(a,phase,walk){
       capLayer([[.12,1.045],[.139,1.072]],trim);
       box(X,Y+.18,.407,.103,.066,.017,cream);
       box(X,Y+.18,.418,.071,.031,.006,trim);
-      if(a.souvenir==='maple'){
-        const p=[X+.146,Y+.181,.387];
-        for(let i=-2;i<=2;i++){
-          const t=i*.74,w=.055-.009*abs(i);
-          const tip=[p[0]+.067*sin(t),p[1]+.067*cos(t),p[2]-.023*sin(t)];
-          const mid=mul(add(p,tip),.5);
-          for(const s of [-1,1])tri(p,add(mid,[s*w*.38*cos(t),-s*w*.38*sin(t),.008]),tip,'#ad3729');
-        }
-        rod(p,add(p,[-.014,-.026,.007]),.005,choc,6);
-      }
       ell(X,Y+.535,-.033,.109,.099,.108,light,12,7);
     }
   }
@@ -4998,7 +4968,6 @@ function draw(){
    }
    gl.drawArrays(gl.TRIANGLES,0,humanCount)
  }
- visit.portraitRender();
  drawWeather(cam,front,right,up,fy,aspect)
 }
 // One reusable set of meshes. The four deltas cover arm swing, weight transfer and each lifted foot.
@@ -5120,18 +5089,6 @@ function tableau(rig,x,z,dir,size,detail={}){
  linger(rig,x,z,dir,size);
  Object.assign(visitors[visitors.length-1],detail)
 }
-const walkFriends=[
- ['friendGate',-165,-87,-168,-86.8,'美咲','みさき','京都本地摄影爱好者',.96,7,
-   {coat:'#c04d3f',hair:'#402b2b',souvenir:'camera'}],
- ['friendOku',37.07,25.1,37.45,22.48,'晴人','はると','独自看红叶的大学生',1.01,1,
-   {coat:'#346b70',hatColor:'#dc903f',souvenir:'maple'}],
- ['friendStage',1.97,7.71,-1,7.18,'葵','あおい','来京都写生的旅人',.95,3,
-   {coat:'#776085',hair:'#473435',souvenir:'sketch'}]
-].map(([id,x,z,px,pz,name,jp,identity,size,i,options])=>{
- const yaw=atan2(x-px,pz-z),rig=guestRig(i,options);
- tableau(rig,x,z,-yaw,size,{friend:id});
- return {id,x,z,px,pz,yaw,name,jp,identity,size,rig}
-});
 // A family poses together off the path in front of Niomon.
 tableau(guestRig(4,{photo:true}),-164.4,-92.58,PI/2,1.01,{family:true});
 tableau(guestRig(7,{photoPose:'peace'}),-160.67,-91.44,-1.86,.96,{family:true});
@@ -5158,7 +5115,6 @@ function guestPose(g,time){
    const p={x:g.x,z:g.z,angle:g.dir+.047*sin(t*.8)+.028*sin(t*.31),phase:0,walk:0,
      head:photo?.03*sin(t):.25*sin(.64*t)*cos(.29*t)};
    const ease=v=>(v=clamp(v,0,1),v*v*(3-2*v));
-   if(g.friend){p.angle=g.dir+.026*sin(t*.88);p.head=.062*sin(t*.72)}
    if(g.family)p.head*=.28;
    if(g.partner){
      p.motion=ease(.5+1.67*g.partner*sin(.51*time));
@@ -9621,7 +9577,7 @@ const visit=(()=>{
 
  const seasons={spring:'春樱',summer:'夏绿',autumn:'秋枫',winter:'冬景'};
  const skies={clear:'晴朗',mist:'薄雾',rain:'细雨',snow:'飘雪'};
- let view=null,running=false,slow=0,heroFrame='',insidePortrait=null;
+ let view=null,running=false,slow=0,heroFrame='';
  const envName=()=>seasons[climate.season]+' · '+skies[climate.weather];
  const timeName=()=>pad(floor(Math.round(climate.time*60)/60))+':'+pad(Math.round(climate.time*60)%60);
  const settingKey='kyoto.walk.sora.1';
@@ -9714,7 +9670,7 @@ const visit=(()=>{
    snapshots.forEach(addItem);
    if(!target||tok!==version)return;
    const all=[...records.values()].sort((a,b)=>b.t-a.t);
-   if(!all.length){target.innerHTML='<div class="v-empty"><p>拍一张风景，或在仁王门、清水舞台、奥之院请旅人合影。</p>'+stampBtn('first','打开相机')+'</div>';click('first',()=>startCamera());return}
+   if(!all.length){target.innerHTML='<div class="v-empty"><p>拍下沿途的风景，做成一张纪念明信片。</p>'+stampBtn('first','打开相机')+'</div>';click('first',()=>startCamera());return}
    target.innerHTML='<div class="v-photos">'+all.map(a=>'<button data-picture="'+a.t+'"><img loading="lazy" alt=""><b>'+esc(a.title)+'</b><small>'+stamp(a.t)+' · '+esc(a.hour)+'</small></button>').join('')+'</div>';
    for(const e of target.querySelectorAll('[data-picture]')){
      const item=records.get(+e.dataset.picture);
@@ -9725,10 +9681,10 @@ const visit=(()=>{
  const fileLink=()=>'<a class="v-btn" id="v-download">下载图片</a>';
  function photo(a,fresh=false){
    const prev=()=>pack('album'),card=a.kind==='card';
-   page(a.place+' · '+a.hour,card?'纪念明信片':a.kind==='pair'?'旅行合影':'旅行照','<div class="v-snapshot"><img id="v-photo" alt="'+esc(a.title)+'"><div class="v-photoline"><span>'+esc(a.title)+'</span><small>'+stamp(a.t)+'　'+esc(a.weather)+'</small></div><small id="v-saved" data-t="'+a.t+'">'+(a.volatile?'本次暂存，请下载保留':snapshots.has(a.t)?'保存中…':'已存入旅行相册')+'</small><div class="v-do">'+button('photos','相册')+fileLink()+(card?stampBtn('done','继续漫游'):stampBtn('card','制作明信片'))+'</div><small>图片仅保存在当前浏览器，手机可长按图片保存。</small></div>',prev,'snapshot');
+   page(a.place+' · '+a.hour,card?'纪念明信片':'旅行照','<div class="v-snapshot"><img id="v-photo" alt="'+esc(a.title)+'"><div class="v-photoline"><span>'+esc(a.title)+'</span><small>'+stamp(a.t)+'　'+esc(a.weather)+'</small></div><small id="v-saved" data-t="'+a.t+'">'+(a.volatile?'本次暂存，请下载保留':snapshots.has(a.t)?'保存中…':'已存入旅行相册')+'</small><div class="v-do">'+button('photos','相册')+fileLink()+(card?stampBtn('done','继续漫游'):stampBtn('card','制作明信片'))+'</div><small>图片仅保存在当前浏览器，手机可长按图片保存。</small></div>',prev,'snapshot');
    $('#v-photo').src=a.src;$('#v-download').href=a.src;$('#v-download').download='清水寺-'+a.title+'-'+a.t+(card?'.png':'.jpg');
    click('photos',prev);click('done',shut);click('card',()=>postcard(a));
-   if(fresh)chronicle((card?'制作了一张明信片':a.kind==='pair'?a.title+'留念':a.kind==='solo'?a.title+'了一张照片':'拍下了这里的风景')+'。　'+a.weather+' '+a.hour,a.place)
+   if(fresh)chronicle((card?'制作了一张明信片':'拍下了这里的风景')+'。　'+a.weather+' '+a.hour,a.place)
  }
  function postcard(a){
    page('旅の便り · 京都','写明信片','<div class="v-postcard"><canvas aria-label="明信片预览"></canvas><div class="v-panel"><h3>'+esc(a.place)+'</h3><label>寄给<input id="v-to" maxlength="16" placeholder="远方的朋友"></label><label>想说的话<textarea id="v-line" rows="3" maxlength="54" placeholder="写一句此刻想说的话"></textarea></label><label>署名<input id="v-from" maxlength="16" placeholder="一位旅人"></label><div class="v-skyset"><button data-ink="0" aria-pressed="true">朱砂</button><button data-ink="1" aria-pressed="false">青竹</button><button data-ink="2" aria-pressed="false">靛蓝</button></div>'+stampBtn('make','生成并存入相册')+'<small>只在本机绘制，可下载后自行分享。</small></div></div>',()=>photo(a),'card');
@@ -9801,65 +9757,16 @@ const visit=(()=>{
  }
 
  const finder=$('#v-finder');
- const poses=['rest','wave','peace'];
- const cameraText={west:'西門 · 日想観',stage:'清水舞台 · 眺望',oku:'奥の院 · 本堂远景',pair:'两人合影',solo:'请旅人帮拍',free:'自由摄影'};
- const lensPose=(s,solo=false)=>{
-   const gate=s.id==='friendGate',oku=s.id==='friendOku';
-   const [x,z,y]=gate?[-169,-83,1.55]:oku?[40.23,21.7,-1.07]:[-2,7.6,.08];
-   const narrow=canvas.clientWidth<650&&canvas.clientHeight>canvas.clientWidth;
-   yaw=y;pitch=narrow?.019:.105;fov=gate?68:oku?52:58;
-   eye=[x,walkY(x,z)+1.41,z];third=false;crowdOn=false;
-   const distance=narrow?(gate?2.85:3.25):oku?3.19:gate?3.03:3.19;
-   const [front,right]=axes(0);
-   return {center:add([x,eye[1]-1.41,z],mul(front,distance)),right,yaw:y,solo}
- };
- function buildPortrait(plan,params,offset,rotation,pose){
-   const base=add(plan.center,mul(plan.right,offset));
-   const mesh=shape({...params,photoPose:pose},0,0).slice();
-   return {base,mesh,angle:-plan.yaw+rotation}
- }
- function portraitRender(){
-   const group=insidePortrait||view?.actors;
-   if(!group)return;
-   gl.useProgram(scene);gl.bindVertexArray(humanVAO);gl.bindBuffer(gl.ARRAY_BUFFER,humanBuffer);
-   for(const a of group){
-     set3(scene,'person',a.base);uniform(scene,'angle',a.angle);
-     gl.bufferData(gl.ARRAY_BUFFER,a.mesh,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,a.mesh.length/9)
-   }
-   lastPose=''
- }
+ const cameraText={west:'西門 · 日想観',stage:'清水舞台 · 眺望',oku:'奥の院 · 本堂远景',free:'自由摄影'};
  function saveView(){return {eye,yaw,pitch,fov,third,facing,crowdOn}}
  function returnView(a){({eye,yaw,pitch,fov,third,facing,crowdOn}=a);lastPose='';refresh();invalidate()}
- function portraitCanvas(c,s){
-   const restore=saveView();
-   try{
-     const plan=lensPose(s);
-     plan.center=add(eye,mul(axes(0)[0],2.15));plan.center[1]-=1.41;
-     pitch=-.16;fov=43;
-     insidePortrait=[buildPortrait(plan,outfits[s.who.rig],0,0,'wave')];
-     draw();
-     c.width=canvas.width;c.height=canvas.height;c.style.objectFit='cover';
-     c.getContext('2d').drawImage(canvas,0,0)
-   }finally{insidePortrait=null;returnView(restore)}
- }
- function pose(k){
-   if(!view?.plan)return;
-   const p=view.plan;
-   view.pose=k;view.actors=[buildPortrait(p,dress(hero),p.solo?0:-.58,p.solo?0:.14,k)];
-   if(!p.solo)view.actors.push(buildPortrait(p,outfits[view.s.who.rig],.58,-.14,k==='peace'?'wave':'peace'));
-   for(const b of finder.querySelectorAll('[data-pose]'))b.setAttribute('aria-pressed',String(b.dataset.pose===k));
-   invalidate()
- }
- function startCamera(id='free',s){
+ function startCamera(id='free'){
    if(view)return;shut();prepare();
-   const name=s?s.jp:status.textContent;
-   view={id,s,name,back:saveView(),timer:0,pose:'rest'};
+   view={id,name:status.textContent,back:saveView()};
    root.classList.add('v-photo');finder.hidden=false;
-   $('#v-camhead b').textContent=cameraText[id]+(s?' · '+s.jp:'');
-   $('#v-caminfo').textContent=s?'可以换姿势，或拖动取景':'拖动取景，双指缩放';
-   $('#v-count').textContent='';$('#v-camgo').disabled=false;
-   $('#v-poses').hidden=!s;$('#v-sunpause').hidden=id!=='west';
-   if(s){view.plan=lensPose(s,id==='solo');pose('wave')}
+   $('#v-camhead b').textContent=cameraText[id];
+   $('#v-caminfo').textContent='拖动取景，双指缩放';
+   $('#v-sunpause').hidden=id!=='west';
    if(id==='west'){
      eye=[-133.75,walkY(-133.75,-52.85)+1.12,-52.85];third=false;
      yaw=-1.56;pitch=.117;fov=55;climate.time=16.95;climate.weather='clear';running=true;$('#v-sunpause').textContent='暂停日落';stash()
@@ -9870,34 +9777,21 @@ const visit=(()=>{
  }
  function leaveCamera(){
    if(!view)return;
-   clearTimeout(view.timer);const p=view;view=null;
+   const p=view;view=null;
    finder.hidden=true;root.classList.remove('v-photo');
    if(p.id==='west'){running=false;stash();chronicle('在西门静看西山的光慢慢变暗。','西門')}
    halt();returnView(p.back);badge()
  }
  function takePhoto(){
-   const current=view;if(!current||current.timer)return;
-   const shoot=()=>{
-     if(view!==current)return;
-     draw();
-     const item={t:Date.now(),place:current.name,weather:envName(),hour:timeName(),kind:current.id,
-       title:current.s?(current.id==='pair'?'和'+current.s.who.name+'合影':'由'+current.s.who.name+'帮拍'):current.name};
-     item.src=canvas.toDataURL('image/jpeg',.933);
-     const mini=document.createElement('canvas');mini.width=310;mini.height=210;
-     const ratio=max(310/canvas.width,210/canvas.height);
-     mini.getContext('2d').drawImage(canvas,(310-canvas.width*ratio)*.5,(210-canvas.height*ratio)*.5,canvas.width*ratio,canvas.height*ratio);
-     item.thumb=mini.toDataURL('image/jpeg',.84);
-     fx('camera');leaveCamera();archive(item);photo(item,true)
-   };
-   if(!current.s){shoot();return}
-   let i=3;
-   $('#v-camgo').disabled=true;
-   const count=()=>{
-     if(view!==current)return;
-     if(!i)return shoot();
-     $('#v-count').textContent=i--;current.timer=setTimeout(count,700)
-   };
-   count()
+   const current=view;if(!current)return;
+   draw();
+   const item={t:Date.now(),place:current.name,weather:envName(),hour:timeName(),kind:current.id,title:current.name};
+   item.src=canvas.toDataURL('image/jpeg',.933);
+   const mini=document.createElement('canvas');mini.width=310;mini.height=210;
+   const ratio=max(310/canvas.width,210/canvas.height);
+   mini.getContext('2d').drawImage(canvas,(310-canvas.width*ratio)*.5,(210-canvas.height*ratio)*.5,canvas.width*ratio,canvas.height*ratio);
+   item.thumb=mini.toDataURL('image/jpeg',.84);
+   fx('camera');leaveCamera();archive(item);photo(item,true)
  }
  $('#shutter').onclick=()=>startCamera();
  $('#v-camgo').onclick=takePhoto;$('#v-camexit').onclick=leaveCamera;
@@ -9906,7 +9800,6 @@ const visit=(()=>{
    if(climate.time>=19.5)climate.time=16.95;
    running=!running;$('#v-sunpause').textContent=running?'暂停日落':'继续日落';stash();badge();invalidate()
  };
- for(const a of finder.querySelectorAll('[data-pose]'))a.onclick=()=>pose(a.dataset.pose);
 
  const shopWords={
    asahi:['茶杯的花纹有什么不同？','同じ楓でも、青楓は初夏、紅葉は秋の景色です。','同是枫叶，青枫让人想到初夏，红枫让人想到秋天。','我想带走秋天的颜色','那就看看红枫这一只。转一转，叶子一直绕到背面。','紅葉の一客をどうぞ。裏側にも葉が続いています。',0],
@@ -9963,29 +9856,15 @@ const visit=(()=>{
    click('ask',()=>talkShop(s,1,index));click('try',()=>talkShop(s,2,index));click('other',()=>talkShop(s,3,1-index));
    click('shop',()=>counter(s,index,false,false,false,false));click('return',back)
  }
- function chat(s,topic=0){
-   const f=s.who,gate=s.id==='friendGate',oku=s.id==='friendOku';
-   const suggestion=gate?destination('wash'):oku?destination('water'):destination('west');
-   const jp=topic===0?'こんにちは。いい景色ですね。':topic===1?'地図で道をお見せしますね。':'もちろん。ここで一緒に撮りましょう。';
-   const zh=topic===0?(gate?'你好！站在石阶下，能把整座仁王门都拍进去。':oku?'你好！从这里回望，舞台下面的一排排木柱都看得很清楚。':'你好！傍晚的时候，山那边的光会洒进京都城。'):topic===1?(gate?'从门前上去，经过三重塔，轰门前左手边能看到石钵。':oku?'沿着谷边的小路往下，听见水声就快到了。':'从本堂穿过轰门，沿参道往三重塔方向走，西门就在附近。'):'好啊，看看镜头！你来选姿势，我们一起倒数。';
-   const prev=topic?()=>chat(s):shut;
-   page(s.jp+' · '+f.identity,f.name+' · '+f.jp,'<div class="v-split"><div class="v-stage"><canvas aria-label="旅人'+f.name+'"></canvas></div><div class="v-panel v-dialogue"><div class="v-quotes"><h3 lang="ja">'+jp+'</h3><p>'+zh+'</p></div>'+(topic===0?stampBtn('together','可以一起合影吗？')+button('single','可以帮我拍张照吗？')+button('way','请问'+suggestion.jp+'怎么走？'):topic===1?stampBtn('walk','沿路走过去'):stampBtn('pose','一起取景'))+button('later','谢谢，再见','v-plain')+'</div></div>',prev,'talk');
-   portraitCanvas(body.querySelector('canvas'),s);
-   soundscape.speak(jp);
-   click('together',()=>chat(s,2));click('way',()=>chat(s,1));click('later',shut);
-   click('walk',()=>positionAt(suggestion,true));click('pose',()=>startCamera('pair',s));click('single',()=>startCamera('solo',s))
- }
 
  // A destination is a place to stand. A separate, visible object is the trigger.
- const friends=typeof walkFriends==='undefined'?[]:walkFriends;
  const scenePlaces=[
    ['wash','泉の手水鉢','轰门前净手',-50.4,-11.15,0,[-50.4,1.14,-13.83],'拿起水勺'],
    ['stage','清水舞台','倚栏远眺',-5.8,6.2,PI,[-5.8,1.08,9.31],'倚栏眺望京都'],
    ['oku','奥の院','本堂经典机位',39.62,20.7,-1.25,[36.7,1.13,19.7],'从栏边取景'],
    ['west','西門','静赏落日',-133,-52.9,1.75,[-127,-3.56,-51.2],'在西门坐看夕阳']
  ].map(([id,jp,zh,x,z,yaw,point,verb])=>({id,jp,zh,x,z,yaw,point,verb,group:3}));
- const meet=friends.map((who,i)=>({id:who.id,who,jp:['仁王門','奥の院','清水舞台'][i],zh:'与'+who.name+'交谈',x:who.px,z:who.pz,yaw:who.yaw,point:[who.x,walkY(who.x,who.z)+1.25,who.z],verb:'和'+who.name+'说话',group:4}));
- const destinations=[...stops,...scenePlaces,...meet];
+ const destinations=[...stops,...scenePlaces];
  const focusPoints={draw:[-3.53,1.37,-3.85],pray:[0,.92,-3.39],charm:[6.97,1.4,-4.07],water:[23.31,-11.86,23.99]};
  const actions={draw:'拿起签筒',pray:'在赛钱箱前合掌',charm:'查看架上的御守',water:'取长柄水勺'};
  const markers=destinations.map(s=>{
@@ -10003,20 +9882,18 @@ const visit=(()=>{
  const destination=id=>destinations.find(d=>d.id===id);
  const approachAngle=s=>{const p=markers.find(m=>m.s===s).point;return atan2(p[0]-s.x,s.z-p[2])};
  function face(s){
-   yaw=approachAngle(s)+(third?(s.who?.21:s.group===1?.29:0):0);pitch=s.who?-.17:s.group===0?.045: s.id==='west'?.113: s.id==='pray'?-.19:-.092;
+   yaw=approachAngle(s)+(third&&s.group===1?.29:0);pitch=s.group===0?.045: s.id==='west'?.113: s.id==='pray'?-.19:-.092;
    fov=third?56:66;facing=PI-yaw;footPhase=0;refresh();invalidate()
  }
  function arrive(x,z){
    const s=destinations.find(q=>hypot(q.x-x,q.z-z)<.08);
    if(!s)return;
-   if(s.who&&!crowdOn)$('#crowd').click();
    face(s)
  }
  function positionAt(s,walk=false){
    if(!s)return;
    if(view)leaveCamera();
    shut();prepare();
-   if(s.who&&!crowdOn)$('#crowd').click();
    if(walk&&hypot(eye[0]-s.x,eye[2]-s.z)>.25){
      startTrip(s.x,s.z);if(route.length){drawMap.follow();announce('步行前往 '+s.jp);return}
    }
@@ -10025,15 +9902,15 @@ const visit=(()=>{
    if(typeof canvas.focus==='function')canvas.focus({preventScroll:true})
  }
  function directory(){
-   const names=['清水坂','本堂与音羽山','沿途观景','遇见旅人'];
-   const detail=['四间商店','参拜','取景','问路与合影'];
-   const rows=[stops.slice(0,4),[scenePlaces[0],...stops.slice(4)],scenePlaces.slice(1),meet];
+   const names=['清水坂','本堂与音羽山','沿途观景'];
+   const detail=['四间商店','参拜','取景'];
+   const rows=[stops.slice(0,4),[scenePlaces[0],...stops.slice(4)],scenePlaces.slice(1)];
    const lists=rows.map((list,j)=>'<section class="v-set"><h3>'+names[j]+'<small>'+detail[j]+'</small></h3>'+list.map(s=>{
      const idx=stops.indexOf(s);
-     const badge=idx>=0?icon(s.kind,themes[idx]):'<span class="v-glyph">'+(s.who?'旅':s.id==='wash'?'水':s.id==='west'?'夕':'景')+'</span>';
+     const badge=idx>=0?icon(s.kind,themes[idx]):'<span class="v-glyph">'+(s.id==='wash'?'水':s.id==='west'?'夕':'景')+'</span>';
      return '<div class="v-stop"><button data-locate="'+s.id+'">'+badge+'<span>'+alt(s.jp,s.zh)+'</span></button><button class="v-walk" data-walk="'+s.id+'" aria-label="步行前往'+s.jp+' · '+s.zh+'">步行</button><button class="v-go" data-locate="'+s.id+'" aria-label="前往'+s.jp+' · '+s.zh+'">前往 ›</button></div>'
    }).join('')+'</section>').join('');
-   page('京都 · 東山','逛店参拜','<p class="v-directions">先选落脚点，再点画面中的店门、人物或器物。电脑也可以对准目标按 E。</p><div class="v-route">'+lists+'</div><div class="v-bottom"><small>自由漫游 · 使用虚拟日元</small>'+button('bag','打开背包')+'</div>',null,'index');
+   page('京都 · 東山','逛店参拜','<p class="v-directions">选好地点后，点击画面中的店门、器物或观景标记。电脑也可以对准目标按 E。</p><div class="v-route">'+lists+'</div><div class="v-bottom"><small>自由漫游 · 使用虚拟日元</small>'+button('bag','打开背包')+'</div>',null,'index');
    for(const a of body.querySelectorAll('[data-locate]'))a.onclick=()=>positionAt(destination(a.dataset.locate));
    for(const a of body.querySelectorAll('[data-walk]'))a.onclick=()=>positionAt(destination(a.dataset.walk),true);
    click('bag',()=>pack())
@@ -10041,16 +9918,14 @@ const visit=(()=>{
  function engage(m){
    if(!m||m!==aim||!m.hit||dialog.open||view||route.length||!aligned(m))return;
    halt();startExploring();const s=m.s;
-   if(s.who){chat(s);return}
    if(s.id==='wash'){wash();return}
    if(s.group===3){startCamera(s.id);return}
    if(!s.group){fx('paper');interior(s);return}
    if(s.id==='charm')counter(s);else ceremony(s)
  }
  function aligned({s,point:p}){
-   if(s.who&&!crowdOn)return false;
    const dx=p[0]-eye[0],dz=p[2]-eye[2],d=hypot(dx,dz);
-   const range=s.group===0?5.3:s.id==='west'?7.6:s.id==='water'?6.35:s.group===3?4.2:s.who?4.6:3.48;
+   const range=s.group===0?5.3:s.id==='west'?7.6:s.id==='water'?6.35:s.group===3?4.2:3.48;
    if(d>range||d<.19||abs(p[1]-eye[1])>2.95)return false;
    if(s.id==='water'&&eye[0]>22.6)return false;
    return (dx*sin(yaw)-dz*cos(yaw))/d>.788
@@ -10071,14 +9946,14 @@ const visit=(()=>{
      if(x<12||x>W-12||y<50||y>H-55)continue;
      const dx=point[0]-eye[0],dz=point[2]-eye[2],off=abs(atan2(dx*cos(yaw)+dz*sin(yaw),dx*sin(yaw)-dz*cos(yaw)));
      const score=off+abs(y/H-.5)*.18+hypot(dx,dz)*.022;
-     m.hit={x,y,w:clamp(k*(s.who?.44:s.group?.64:1.06),23,118),h:clamp(k*(s.who?.78:s.group?.54:1.34),24,150),k};
+     m.hit={x,y,w:clamp(k*(s.group?.64:1.06),23,118),h:clamp(k*(s.group?.54:1.34),24,150),k};
      if(score<best){best=score;aim=m}
    }
    for(const m of markers)m.a.hidden=m!==aim;
    if(!aim)return;
    const {x,y,k}=aim.hit,edge=W<500?85:108;
    const bottom=min(H-(W<700?122:94),third?H*.515:H*.72);
-   const X=clamp(x,edge,W-edge),Y=clamp(y-min(100,aim.s.who?k*.73:k*.43),min(bottom,W<=1060&&H>530?174:125),bottom);
+   const X=clamp(x,edge,W-edge),Y=clamp(y-min(100,k*.43),min(bottom,W<=1060&&H>530?174:125),bottom);
    aim.a.style.left=Math.round(X)+'px';aim.a.style.top=Math.round(Y)+'px';
    aim.a.style.setProperty('--stem',Math.round(clamp(y-Y-5,10,103))+'px')
  }
@@ -10097,12 +9972,12 @@ const visit=(()=>{
    if(e.code==='KeyE'){
      e.preventDefault();
      if(dialog.open){if(dialog.dataset.view==='inside'&&!$('#v-aim')?.hidden)$('#v-aim')?.click();return}
-     if(aim)engage(aim);else announce('面向店门、旅人或器物，看到标记后按 E')
+     if(aim)engage(aim);else announce('面向店门、器物或观景点，看到标记后按 E')
    }
  });
 
  sync();
- return {dialog,dress,update,tap,directory,portraitRender,advance,arrive,cameraActive:()=>!!view}
+ return {dialog,dress,update,tap,directory,advance,arrive,cameraActive:()=>!!view}
 })();
 const studio=$('#studio'),figure=$('#figure'),msg=$('#msg'),file=$('#file');
 let pv,pvProg,pvBuf,spin=-.19,detail=true,photoId=0;
