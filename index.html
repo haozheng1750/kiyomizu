@@ -6607,7 +6607,7 @@ const soundscape=(()=>{
  }
  toggle.onclick=()=>{
    if(!muted&&(loading||prepared&&ctx.state==='running')){
-     muted=true;hush();
+     muted=true;
      master.gain.cancelScheduledValues(ctx.currentTime);
      glide(master.gain,0,.035);
      pauseTimer=setTimeout(()=>{if(muted)ctx.suspend().catch(()=>{})},300);
@@ -6628,20 +6628,6 @@ const soundscape=(()=>{
  });
  showState();
   // Short, gesture-synchronised foley shares the walk's audio context and mute.
- let saying=null;
- function hush(){if(saying){window.speechSynthesis?.cancel();saying=null}}
- function speak(msg){
-   try{
-     const synth=window.speechSynthesis;
-     if(muted||!synth||!levels.nature||document.hidden)return;
-     const voice=synth.getVoices().find(x=>x.localService&&/^ja([-_]|$)/i.test(x.lang));
-     if(!voice)return;
-     hush();const line=new SpeechSynthesisUtterance(msg);
-     line.lang='ja-JP';line.voice=voice;line.volume=.72*levels.nature/100;line.rate=.93;
-     line.onend=line.onerror=()=>{if(saying===line)saying=null};
-     saying=line;synth.speak(line)
-   }catch{}
- }
  function touchFx(type){
    if(muted||!ctx||!master||document.hidden||!levels.nature)return;
    const t=ctx.currentTime+.008,vol=levels.nature/100;
@@ -6671,8 +6657,7 @@ const soundscape=(()=>{
    }else if(type==='bow'){hit(0,465,.45,.13,.8,1.82)}
    else{for(let i=0;i<5;i++)hit(.058*i,1200+Math.random()*1500,.175,.12,1.1,1.6)}
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
- return {update,engage,footfall,touchFx,speak,hush}
+ return {update,engage,footfall,touchFx}
 
 })();
 // The stops use the public path beside each facade. All prices are virtual.
@@ -9304,7 +9289,7 @@ const visit=(()=>{
  }
  function reset(){
    version++;clearTimeout(wait);clearTimeout(timer);flash.classList.remove('on');
-   visitRoom.stop();keepsakeView.stop();shrineScene.stop();if(typeof handBasin!=="undefined")handBasin.stop();soundscape.hush()
+   visitRoom.stop();keepsakeView.stop();shrineScene.stop();if(typeof handBasin!=="undefined")handBasin.stop()
  }
  function prepare(){
    halt();startExploring();showPlaces(false);
@@ -9351,7 +9336,7 @@ const visit=(()=>{
  const link=(url,s)=>'<a class="v-source" target="_blank" rel="noopener noreferrer" href="'+url+'">'+s+' ↗</a>';
  const region=['清水坂','本堂一带','音羽瀑布'];
  const themes=['#6a929a','#ac7994','#bb7163','#789665','#ba6447','#b97551','#a32e32','#97b8b2'];
- function counter(s,index=0,closeUp=s.id==='charm',lang=false,gift=false,greet=true){
+ function counter(s,index=0,closeUp=s.id==='charm',lang=false,gift=false){
    const items=stock.filter(p=>p.kind===s.kind),p=items[index],charm=p.kind==='charm',owned=charm&&state.items[p.id];
    const panel='<div class="v-picks">'+items.map((a,j)=>'<button data-p="'+j+'" aria-pressed="'+(index===j)+'">'+icon(a.kind,a.color,a.accent)+'<span>'+a.zh+'<small>'+cash(a.price)+'</small></span></button>').join('')+'</div>';
    let content='<div class="v-shopdesc"><div class="v-desc-title"><h3 lang="ja">'+p.jp+'</h3><button class="v-lang" id="v-lang">'+(lang?'中文':'日本語')+'</button></div><p id="v-desc" lang="'+(lang?'ja':'zh-CN')+'">'+(lang?p.ja:p.desc)+'</p></div>'+panel;
@@ -9363,11 +9348,11 @@ const visit=(()=>{
    page(region[s.group]+' · '+s.zh,s.jp,'<div class="v-split"><div class="v-stage"><canvas aria-label="'+(closeUp?p.zh+'三维预览':s.jp+'店内柜台')+'"></canvas><span class="v-caption">'+caption+'</span></div><div class="v-panel">'+content+'</div></div>',charm?shut:()=>interior(s,'clerk'),'shop');
    const stage=body.querySelector('canvas');
    if(closeUp)keepsakeView.show(stage,p);
-   else {visitRoom.show(stage,s,p);if(greet)soundscape.speak('いらっしゃいませ。')}
+   else visitRoom.show(stage,s,p);
    const wrapping=()=>!!$('#v-paper')?.checked;
-   for(const a of body.querySelectorAll('[data-p]'))a.onclick=()=>counter(s,Number(a.dataset.p),closeUp,lang,wrapping(),false);
-   click('inspect',()=>counter(s,index,!closeUp,lang,wrapping(),false));
-   if(!closeUp){stage.dataset.counter='';stage.onclick=()=>counter(s,index,true,lang,wrapping(),false)}
+   for(const a of body.querySelectorAll('[data-p]'))a.onclick=()=>counter(s,Number(a.dataset.p),closeUp,lang,wrapping());
+   click('inspect',()=>counter(s,index,!closeUp,lang,wrapping()));
+   if(!closeUp){stage.dataset.counter='';stage.onclick=()=>counter(s,index,true,lang,wrapping())}
    const sale=version;
    let processing=false;
    click('lang',()=>{lang=!lang;$('#v-desc').textContent=lang?p.ja:p.desc;$('#v-desc').lang=lang?'ja':'zh-CN';$('#v-lang').textContent=lang?'中文':'日本語'});
@@ -9383,7 +9368,7 @@ const visit=(()=>{
      save();fx('coin');
      const panel=$('.v-panel');
      if(closeUp&&!charm){keepsakeView.stop();visitRoom.show(stage,s,p)}
-     if(!charm){visitRoom.wrap(wrapped);soundscape.speak('ありがとうございます。')}
+     if(!charm)visitRoom.wrap(wrapped);
      $('.v-caption').textContent=charm?'お守り':wrapped?'礼纸包装中…':'正在装袋…';
      panel.innerHTML='<div class="v-wait" role="status">'+icon(p.kind,p.color,p.accent)+'<h3>'+p.zh+'</h3><p>'+(charm?'正在系上御守…':'正在为你打包…')+'</p></div>';
      const token=version;
@@ -9391,7 +9376,7 @@ const visit=(()=>{
        if(token!==version)return;
        fx('paper');$('.v-caption').textContent=charm?'已挂上旅人的背包':'ありがとうございました';
        panel.innerHTML='<div class="v-wait v-receipt"><small>'+stamp(Date.now(),true)+'</small><h3>'+(charm?'已请到御守':'购物小票')+'</h3><p>'+p.zh+' × 1　'+cash(p.price)+'</p><p>'+(charm?'已佩戴 · 背包里可以更换':wrapped?'礼纸包装 · 已装袋':'已放入手提袋')+'</p><small>虚拟余额　'+cash(state.balance)+'</small></div><div class="v-do">'+button('again','再看看')+stampBtn('with','查看物品')+'</div>'+button('exit',charm?'继续漫游':'回到店内','v-plain');
-       click('again',()=>counter(s,index,charm,lang,false,false));click('with',()=>inspect(p,()=>counter(s,index,charm,lang,false,false)));click('exit',charm?shut:()=>interior(s,'clerk'))
+       click('again',()=>counter(s,index,charm,lang));click('with',()=>inspect(p,()=>counter(s,index,charm,lang)));click('exit',charm?shut:()=>interior(s,'clerk'))
      },charm?620:1900)
    })
  }
@@ -9852,9 +9837,9 @@ const visit=(()=>{
    const back=()=>interior(s,'clerk');
    const choices=part===0?button('ask',w[0]):part===1?button('try',w[3]):button('other','再看看'+products[1-index].zh);
    page(s.jp+' · 店员','柜台交谈','<div class="v-split"><div class="v-stage"><canvas aria-label="'+s.jp+'的店员"></canvas></div><div class="v-panel v-dialogue"><span class="v-overline" lang="ja">'+s.jp+'　店員</span><div class="v-quotes"><h3 lang="ja">'+jp+'</h3><p>'+zh+'</p></div>'+choices+stampBtn('shop',part>=2?'我想选这件':'给我看看商品')+button('return','谢谢，我再逛逛','v-plain')+'</div></div>',back,'talk');
-   visitRoom.show(body.querySelector('canvas'),s,p);soundscape.speak(jp);
+   visitRoom.show(body.querySelector('canvas'),s,p);
    click('ask',()=>talkShop(s,1,index));click('try',()=>talkShop(s,2,index));click('other',()=>talkShop(s,3,1-index));
-   click('shop',()=>counter(s,index,false,false,false,false));click('return',back)
+   click('shop',()=>counter(s,index));click('return',back)
  }
 
  // A destination is a place to stand. A separate, visible object is the trigger.
