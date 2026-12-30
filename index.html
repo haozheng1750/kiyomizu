@@ -1088,7 +1088,7 @@ body #ticket{position:fixed;inset:0;z-index:100;padding:0;width:min(393px,91vw);
 #v .f-counter .v-panel{gap:13px}
 #v .f-counter .v-red:not(:disabled):hover{background:#18463c}
 #v .f-counter .v-do:empty{display:none}
-#v .f-counter .v-caption{background:#213a34d4}
+#v .f-counter .v-caption{background:#213a34d4;left:auto;right:10px;bottom:9px;transform:none;font-size:11px;padding:5px 11px}
 #v .f-counter .v-overline{letter-spacing:.08em}
 #v .f-counter .f-swatches{padding-block:5px;border-block:1px dashed var(--sep)}
 #v .f-swatches>div{display:grid;align-items:center;grid-template-columns:44px repeat(6,1fr)}
@@ -1096,9 +1096,6 @@ body #ticket{position:fixed;inset:0;z-index:100;padding:0;width:min(393px,91vw);
 #v .f-swatches button{height:38px;display:grid;place-items:center;border-radius:12px}
 #v .f-swatches button:after{content:"";width:23px;height:23px;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px #54392335}
 #v .f-swatches button[aria-pressed=true]:after{outline:2px solid var(--r);outline-offset:2px}
-#v .f-loom{display:flex;gap:1px;min-height:38px;align-items:center}
-#v .f-loom i{width:33.3%;height:17px;border-radius:14px;background:repeating-linear-gradient(64deg,var(--thread) 0 7px,var(--other) 7px 14px);opacity:.23;transition:transform .2s,opacity .2s;transform:scale(.91)}
-#v .f-loom i.f-done{opacity:1;transform:none}
 #v .f-counter .v-stage:has(.f-scope){background:#101f30}
 #v .f-counter .f-scope{object-fit:contain;touch-action:none;cursor:grab;background:#101f30}
 #v .f-counter .f-scope:active{cursor:grabbing}
@@ -1110,6 +1107,120 @@ body #ticket{position:fixed;inset:0;z-index:100;padding:0;width:min(393px,91vw);
  #v .f-counter .v-panel{gap:9px;padding:14px}
  #v .f-counter .v-btn{height:39px;padding-inline:12px}
 }
+
+#v[data-view=workbench]{--r:#235d52;--dim:#755d42;width:min(930px,96vw)}
+.f-bench{display:grid;grid-template-columns:1.38fr 1fr;align-items:stretch}
+.f-desk{min-width:0;display:flex;align-items:center;padding:18px 20px}
+.f-preview{background:#f4ecd9;display:grid;grid-template-rows:minmax(224px,1fr) auto;border-left:1px solid var(--sep)}
+.f-sample{position:relative;overflow:hidden;isolation:isolate}
+.f-sample canvas{touch-action:none;cursor:grab}
+.f-sample span{position:absolute;bottom:10px;right:14px;color:#694f31;font-size:11px;letter-spacing:.06em;pointer-events:none}
+.f-review{display:grid;gap:8px;padding:16px 24px;border-top:1px solid var(--sep);background:#fffaf0}
+#v .f-review p{line-height:1.55;font-size:13px;min-height:3.1em}
+.f-review small{text-align:center}
+#v-craft:disabled{background:#6c6858;box-shadow:none}
+#v .f-review .v-red:not(:disabled):hover{background:#164139}
+.f-jewel{width:100%;display:grid;gap:8px;justify-items:center}
+.f-tools{display:flex;align-items:center;gap:6px;width:100%}
+.f-tools strong{font:600 16px/1.45 var(--serif);letter-spacing:.1em}
+.f-tools span{flex:1}
+.f-tools button,.f-branches button{padding:5px 13px;font-size:13px;background:#efe6d5;border-radius:20px;min-height:34px}
+.f-velvet{width:min(100%,354px);aspect-ratio:1;position:relative;border-radius:18px;background:radial-gradient(ellipse at 40% 21%,#38716c,#183b3a 70%,#102b2b);box-shadow:inset 0 4px 20px #111a1754;user-select:none;-webkit-user-select:none}
+.f-velvet::after{content:"";position:absolute;inset:6px;border:1px solid #dfc89255;border-radius:13px;pointer-events:none}
+.f-beadline,.f-slots,.f-value{position:absolute;inset:0}
+.f-beadline{inset:11%;border:2px solid #c5a877;border-radius:50%}
+.f-value{display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:4px}
+.f-value b{color:#fff8e3;font:normal 26px Georgia,serif;letter-spacing:.04em}
+#v .f-value small{color:#f0d6a3;letter-spacing:.09em}
+.f-slots button{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%}
+.f-slots em{border:1px dashed #ecdfc780;border-radius:50%;width:80%;height:80%;background:#203f3eb5}
+.f-slots .f-next,.f-slots .f-aim{outline:2px solid #ffe4a0;outline-offset:-2px;background:#e9c78c59}
+.f-slots .f-aim{background:#fff5b3c9}
+.f-palette{display:flex;width:min(100%,360px);justify-content:center;gap:1px}
+.f-palette button{position:relative;width:14%;max-width:51px;aspect-ratio:1;border-radius:50%;touch-action:none}
+.f-palette i,.f-slots i{display:block;width:79%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 29% 22%,#fff 1%,#ffffffa6 5%,transparent 16%),radial-gradient(ellipse at 58% 81%,#ffffff80,transparent 44%),var(--jewel);box-shadow:inset -2px -4px 6px #110a194f,inset 1px 2px 6px #fff6,0 2px 3px #1008004d;pointer-events:none}
+.f-slots i{width:96%;animation:thread-bead .22s ease-out}
+@keyframes thread-bead{from{scale:1.3;opacity:.35}}
+@media(prefers-reduced-motion:reduce){.f-slots i{animation:none}}
+#v .f-jewel p{font-size:13px;text-align:center;line-height:1.45}
+.f-crystal .f-velvet{width:min(100%,310px);background:radial-gradient(circle,#274c60,#112936);cursor:pointer}
+.f-crystal svg{display:block;stroke:none;width:100%;height:100%;filter:drop-shadow(0 4px 3px #07101994)}
+.f-branches{display:flex;gap:6px}
+.f-branches [aria-pressed=true]{color:#fff9ef;background:var(--r)}
+.f-palette [aria-pressed=true]{outline:2px solid var(--r);outline-offset:-1px}
+@media(max-width:760px){
+ #v[data-view=workbench] .v-head{gap:6px;padding:9px}
+ #v[data-view=workbench] #v-eyebrow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #v[data-view=workbench] .v-head h2{letter-spacing:0;font-size:16px}
+ .f-bench{display:block}
+ .f-desk{padding:11px}
+ .f-preview{grid-template-columns:40% 1fr;grid-template-rows:auto;border:0;border-top:1px solid var(--sep)}
+ .f-sample{min-height:138px}
+ .f-sample span{bottom:3px;right:8px;font-size:10px}
+ .f-review{padding:11px 9px;gap:7px;border:0;align-content:center}
+ .f-review .v-overline{letter-spacing:.04em}
+ .f-review .v-btn{padding-inline:6px;height:39px;font-size:13px}
+ #v .f-review small,#v .f-review p{font-size:11px;line-height:1.4;min-height:0;text-align:left}
+ #v .f-review p{display:none}
+ #v .f-jewel p{min-height:2.9em}
+ .f-branches button{padding:6px 11px}
+ .f-jewel{gap:6px}
+ .f-velvet,.f-crystal .f-velvet{width:min(100%,37dvh)}
+}
+@media(max-width:370px){
+ #v[data-view=workbench] .v-money{padding:4px;gap:4px}
+ #v[data-view=workbench] .v-money b{font-size:13px}
+ #v[data-view=workbench] .v-head h2{font-size:14px}
+ .f-review .v-btn{font-size:12px}
+}
+
+/* Thread-craft workbench. Geometry and DOM handles share one aspect ratio. */
+.nt-thread{width:min(100%,540px);margin:auto;color:#472e21;--nt-ink:#235445;--nt-cream:#fff6df;font:14px/1.38 system-ui,sans-serif;text-align:left;user-select:none;-webkit-user-select:none}
+.nt-thread .nt-toolbar,.nt-thread .nt-footer{display:flex;align-items:center;gap:6px}
+.nt-thread .nt-toolbar{padding:0 0 9px;min-height:35px;justify-content:space-between}
+.nt-thread .nt-status{font-size:15px;font-weight:650;letter-spacing:.015em}
+.nt-thread .nt-toolbar output{padding:4px 11px;letter-spacing:.045em;font:600 13px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--nt-ink);background:#dfe9dc;border-radius:30px;white-space:nowrap}
+.nt-thread .nt-pad{position:relative;isolation:isolate;aspect-ratio:480/374;border-radius:14px;overflow:hidden;touch-action:none;-webkit-touch-callout:none;background:#dfbd90;box-shadow:0 1px 2px #76492826}
+.nt-thread .nt-pad::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 32px #6e310a29,inset 0 0 0 1px #7a47232b}
+.nt-thread .nt-pad>svg{display:block;width:100%;height:100%;position:absolute;inset:0;fill:none;stroke:none;pointer-events:none}
+.nt-thread .nt-footer{margin-top:8px}
+.nt-thread .nt-footer span{margin-right:auto;font-size:12px;color:#735338}
+.nt-thread .nt-footer button{border-radius:30px;min-height:34px;padding:3px 11px;font-size:13px;background:#eee2ca99;touch-action:manipulation;color:#573c2b}
+.nt-thread .nt-footer button:hover{background:#ecdabc}
+.nt-thread .nt-pad [data-thread-node]{position:absolute;z-index:1;transform:translate(-50%,-50%);touch-action:none;cursor:pointer;border-radius:50%;width:clamp(44px,13%,60px);aspect-ratio:1;color:var(--nt-ink);font:700 15px/1 system-ui,sans-serif;box-shadow:none;background:none;text-shadow:none;border:0;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.nt-thread .nt-pad [data-thread-node]::before{content:'';position:absolute;z-index:-1;width:70%;aspect-ratio:1;border-radius:50%;background:var(--nt-cream);border:2px dashed var(--nt-ink);box-shadow:0 0 0 1px #fff3d6,0 2px 5px #48220e5e;transition:transform .16s ease-out}
+.nt-thread .nt-pad .nt-start{color:white;cursor:grab}
+.nt-thread .nt-pad .nt-start::before{border:2px solid #fff9db;background:var(--nt-ink)}
+.nt-thread.nt-active .nt-start{cursor:grabbing}
+.nt-thread.nt-active .nt-start::before{transform:scale(.85)}
+.nt-thread.nt-grab .nt-start{opacity:.18}
+.nt-thread.nt-active .nt-pad .nt-end::before{border-style:solid;box-shadow:0 0 0 3px #ffe6a3,0 0 0 6px #fff8d96b}
+.nt-thread.nt-over .nt-pad .nt-end{color:white}
+.nt-thread.nt-over .nt-pad .nt-end::before{transform:scale(1.17);background:var(--nt-ink)}
+.nt-thread .nt-new{animation:nt-tighten .24s ease-out both;transform-origin:center;transform-box:fill-box}
+.nt-thread.nt-active .nt-live path:first-child+path{animation:nt-guide .7s linear infinite}
+.nt-thread.nt-active .nt-status{color:var(--nt-ink)}
+@keyframes nt-tighten{from{transform:translateY(-5px) scaleY(1.07);opacity:.42}to{transform:translateY(0) scaleY(1);opacity:1}}
+@keyframes nt-guide{from{stroke-dashoffset:15}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.nt-thread .nt-new,.nt-thread.nt-active .nt-live path:first-child+path{animation:none}}
+@media(max-width:410px){
+ .nt-thread .nt-footer{gap:4px}
+ .nt-thread .nt-footer button{padding-inline:8px;min-height:37px}
+ .nt-thread .nt-status{font-size:14px}
+}
+
+.lathe{width:100%;max-width:580px;margin:auto;display:grid;gap:10px;color:#533a29;font-size:13px;line-height:1.5}
+.lathe-top,.lathe-keys{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.lathe-top strong{font:600 16px/1.5 var(--serif,serif);letter-spacing:.08em}
+.lathe-top span{font-size:12px;letter-spacing:.04em;color:#316557}
+.lathe-pad{aspect-ratio:600 / 336;width:100%;position:relative;isolation:isolate;border-radius:14px;overflow:hidden;background:#204640}
+#v .lathe-pad canvas,.lathe .lathe-work{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.lathe .lathe-work:focus-visible{outline:3px solid #f8d589;outline-offset:-3px}
+.lathe-keys button{border-radius:22px;background:#ecdfc8;color:#644328;min-height:40px;flex:1;padding:6px;font-size:13px}
+.lathe .lathe-sand,.lathe .lathe-rub{flex:1.45;background:#266153;color:#fff9e8}
+.lathe .lathe-reset,.lathe .lathe-undo{background:none;border:1px solid #ac906962;flex:.72}
+.lathe-keys button:disabled{filter:grayscale(.65);cursor:default;opacity:.48}
+.lathe-tip{min-height:1.5em;white-space:normal}
 </style></head><body><template id="walk-shell"><main id="kyo-stage">
  <canvas id="world" aria-label="清水寺三维漫游，W 和 S 抬头低头，A 和 D 旋转视角，方向键移动" tabindex="0"></canvas>
  <div class="shade"></div>
@@ -1595,6 +1706,710 @@ const furanoCatalog=[
  ['metal',40,-5,90,'森の鍛冶屋','森林铁匠铺','铁匠铺','もりのかじや','鉄の猫','小铁猫',1550,'#465158','#b38358','铁匠铺里也有很小的摆件。看这只猫的耳朵、背脊和翘起的尾巴，试着从轮廓辨认它。'],
  ['workshop',17,-27,60,'ニングルアトリエ','精灵手作工房','手作工房','にんぐるあとりえ','組みひも','双色编绳',750,'#a03434','#eabc63','旧导览图上，工房位于上方步道的支路尽头。这里设计了一个模拟手作体验，挑选两色绳线，亲手编一圈带走。']
 ];
+
+// Serializable design recipes. No user-entered HTML, generated mesh or image
+// data is needed to rebuild the same object in the three cities.
+const craftRecipes={
+ leather:{name:'穿鞋带',title:'给迷你皮靴穿鞋带',hint:'自己选皮革和鞋带，再把鞋带从最下面一排交叉穿到靴口。',finish:'五对鞋孔已经穿好。转一转小靴子，检查鞋带的颜色和交叉处。'},
+ workshop:{name:'编手绳',title:'编一圈双色手绳',hint:'把两种线交替压过中间那一股。在编台上试试，配色和编纹会留在作品里。',finish:'最后一股线也收紧了。你选的双色编纹会跟着旅人一起出发。'},
+ slow:{name:'串玻璃珠',title:'串一条玻璃手链',hint:'从七种玻璃珠里挑喜欢的颜色，亲手排出一圈花纹。',finish:'16 颗珠子都串好了。每一颗的颜色和位置都会保存。'},
+ wood:{name:'车木碗',title:'车一只胡桃木碗',hint:'用车刀从木坯上慢慢削去余料。碗口、碗身和底足，都由你掌握。',finish:'侧过来看，碗壁还留着你刚刚车出的曲线。'},
+ silver:{name:'做银坠',title:'设计一片雪花',hint:'敲出六向对称的银枝，再嵌进一颗自己喜欢的宝石。',finish:'你的雪花已经镶好。旋转银坠，看看枝尖和宝石的反光。'}
+};
+const glassTones=['#256c69','#7cbad1','#d5664a','#e9ad49','#e6b7bb','#f9efd5','#62678d'];
+const gemTones=['#3b94bc','#367a65','#be5b5a','#875fa6','#eba641'];
+function describeKeepsake(id){
+ if(typeof id!=='string'||id.length>32)return null;
+ const [type,x,y,mark]=id.split('.'),row=furanoCatalog.find(r=>r[0]===type);
+ if(!row)return null;
+ const [,,,,shop,,,,jp,title,price,base,trim,story]=row;
+ const custom=type==='workshop'||type==='leather',wearable=custom||type==='silver'||type==='slow';
+ const colors=[base,trim,'#25615c','#3a5879','#c75a4c','#ffedd1'];
+ let design={},made=false;
+ if(custom){
+   if(type===id)return describeKeepsake(type+'.0.1');
+   if(!/^(leather|workshop)\.[0-5]\.[0-5](\.m)?$/.test(id)||x===y)return null;
+   made=mark==='m'
+ }else if(type!==id){
+   made=true;
+   if(/^slow\.[0-6]{16}$/.test(id))design.beads=Array.from(x,i=>glassTones[i]);
+   else if(/^wood\.[0-9]{8}$/.test(id))design.profile=Array.from(x,Number);
+   else if(/^silver\.[0-3]{3}\.[0-4]$/.test(id)&&x!=='000'){
+     design.branches=Array.from(x,Number);design.gem=gemTones[y]
+   }else return null
+ }
+ return {kind:'furano',id,type,shop,jp,title,price,story,custom,wearable,colors,made,...design,
+  color:custom?colors[x]:base,accent:custom?colors[y]:trim}
+}
+
+// The main work surface is always visible during a gesture. The turntable
+// alongside it uses the same mesh builder as the final object in the bag.
+function openCraftBench(p,{page,body,version,back,fx,checkout,cash,view,stampBtn}){
+ const recipe=craftRecipes[p.type];
+ page(p.shop+'　／　手仕事',recipe.title,
+  '<div class="f-bench"><section class="f-desk" aria-label="手作台"></section>'+
+  '<section class="f-preview"><div class="f-sample"><canvas aria-label="制作中的三维模型，可拖动旋转"></canvas><span>拖动旋转</span></div>'+
+  '<div class="f-review"><div class="v-overline" aria-live="polite"></div><p></p>'+
+  stampBtn('craft','完成后收进背包')+'<small>使用虚拟日元 · 完成前不扣款</small></div></section></div>',back,'workbench');
+ const bench=body.querySelector('.f-bench'),host=bench.querySelector('.f-desk'),sample=bench.querySelector('.f-sample'),cv=sample.querySelector('canvas');
+ const pay=bench.querySelector('#v-craft'),status=bench.querySelector('.v-overline'),hint=bench.querySelector('p');
+ const token=version();
+ let chosen=null,job=0,last='',result=null,locked=false;
+ const update=(final,partial,progress)=>{
+  if(token!==version()||locked)return;
+  chosen=final;result=partial;
+  pay.disabled=!chosen;
+  bench.classList.toggle('f-done',!!chosen);
+  status.textContent=chosen?'手作完成　／　仕上がり':progress;
+  hint.textContent=chosen?recipe.finish:'在手作台上操作，模型会跟着改变。';
+  pay.textContent=chosen?'收进背包 · '+cash(p.price):'制作中 · '+cash(p.price);
+  const key=JSON.stringify([partial.id,partial.progress,partial.profile,partial.beads,partial.branches,partial.gem,!!final]);
+  if(key===last)return;last=key;
+  if(!job)job=requestAnimationFrame(()=>{
+   job=0;
+   if(token!==version()||!cv.isConnected)return;
+   view.show(cv,{...result,study:true})
+  });
+ };
+ pay.onclick=()=>{
+   if(!chosen||locked||token!==version())return;
+   locked=true;
+   try{checkout(chosen)}finally{if(token===version())locked=false}
+ };
+ if(p.custom){
+   drawThreadCraft(host,p,(ready,done,total)=>{
+     const item=ready?describeKeepsake(p.id+'.m'):null;
+     update(item,{...p,progress:done/total},(p.type==='leather'?'穿线':'编织')+'　'+done+' / '+total)
+   },fx)
+ }else if(p.type==='wood'){
+   drawBowlCraft(host,p,(finished,current,polished)=>{
+    let item=finished?describeKeepsake('wood.'+finished.join('')):null;
+    update(item,{...p,profile:finished||current,rough:!finished,progress:polished/3},polished?'打磨　'+polished+' / 3':'木工　／　车削与打磨')
+   },fx)
+ }else if(p.type==='slow')stringBeads(host,p,update,fx);
+ else designCrystal(host,p,update,fx)
+}
+function stringBeads(host,p,update,fx){
+ let beads=[],selected=-1,history=[],drag=null;
+ const names=['松针','冰蓝','柿红','蜂蜜','樱花','奶白','暮紫'];
+ host.innerHTML='<div class="f-jewel"><div class="f-tools"><strong>玻璃珠</strong><span></span><button type="button" class="f-reverse">撤销</button><button type="button" class="f-empty">重来</button></div>'+
+ '<div class="f-velvet"><div class="f-beadline"></div><div class="f-slots"></div><div class="f-value"><b></b><small>颗玻璃珠</small></div></div>'+
+ '<div class="f-palette" role="group" aria-label="玻璃珠颜色">'+glassTones.map((c,i)=>'<button type="button" data-bead="'+i+'" aria-label="串入'+names[i]+'色玻璃珠"><i style="--jewel:'+c+'"></i></button>').join('')+
+ '</div><p aria-live="polite"></p></div>';
+ const get=q=>host.querySelector(q),stage=get('.f-velvet'),row=get('.f-slots'),msg=get('p');
+ for(let i=0;i<16;i++){
+  const t=Math.PI*2*i/16,b=document.createElement('button');
+  b.type='button';b.dataset.slot=i;
+  b.style.cssText='left:'+(50-39*Math.sin(t))+'%;top:'+(50-39*Math.cos(t))+'%';
+  b.onclick=()=>{selected=selected===i?-1:i;refresh()};
+  row.append(b)
+ }
+ const undo=get('.f-reverse'),reset=get('.f-empty');
+ function refresh(){
+   const num=beads.filter(v=>v!=null).length,ready=num===16;
+   const next=Array.from({length:16},(_,i)=>i).find(i=>beads[i]==null);
+   get('.f-value b').textContent=num+' / 16';
+   undo.disabled=!history.length;reset.disabled=num===0;
+   msg.textContent=selected>=0?'已选第 '+(selected+1)+' 颗，点下方颜色换珠。':ready?'可以选中任意一颗换色，或收进背包。':'点下方珠子依次串入，或拖到绳圈上。点已串的珠子可以换色。';
+   for(let i=0;i<16;i++){
+    const b=row.children[i],tone=beads[i];
+    b.setAttribute('aria-pressed',String(selected===i));
+    b.setAttribute('aria-label','第 '+(i+1)+' 颗 · '+(names[tone]||'空位'));
+    b.classList.toggle('f-next',selected===i||(selected===-1&&next===i));
+    const key=tone==null?'x':String(tone);if(b.dataset.tone===key)continue;
+    b.dataset.tone=key;b.innerHTML=tone==null?'<em></em>':'<i style="--jewel:'+glassTones[tone]+'"></i>'
+   }
+   const item=ready?describeKeepsake('slow.'+beads.join('')):null;
+   update(item,{...p,beads:Array.from({length:16},(_,i)=>glassTones[beads[i]]||null)},'串珠　'+num+' / 16')
+ }
+ function push(){history.push(beads.slice());if(history.length>60)history.shift()}
+ function place(v,at=selected){
+   if(at<0)at=Array.from({length:16},(_,i)=>i).find(i=>beads[i]==null);
+   if(at==null){msg.textContent='这一圈已串满。先点选想换的珠子，再选颜色。';return}
+   if(beads[at]!==v){push();beads[at]=v;fx('bead')}
+   selected=-1;refresh()
+ }
+ undo.onclick=()=>{if(history.length)beads=history.pop();selected=-1;refresh()};
+ reset.onclick=()=>{if(beads.length)push();beads=[];selected=-1;refresh()};
+ const slots=Array.from(row.children);
+ for(let b of host.querySelectorAll('[data-bead]')){
+   const v=+b.dataset.bead;
+   b.onclick=e=>{if(!e.detail||!b.dataset.moved)place(v);delete b.dataset.moved};
+   b.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    delete b.dataset.moved;
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId,at:-1};b.setPointerCapture(e.pointerId)
+   };
+   b.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!b.dataset.moved&&Math.hypot(dx,dy)<6)return;
+    b.dataset.moved='1';b.style.zIndex='4';b.firstChild.style.transform='translate('+dx+'px,'+dy+'px) scale(1.1)';
+    let min=stage.clientWidth*.17;drag.at=-1;
+    slots.forEach((s,i)=>{let r=s.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(d<min){min=d;drag.at=i}});
+    slots.forEach((s,i)=>s.classList.toggle('f-aim',drag.at===i))
+   };
+   b.onpointercancel=b.onlostpointercapture=b.onpointerup=e=>{
+    if(e.pointerId!==drag?.id)return;
+    if(e.type==='pointerup'&&drag.at>=0)place(v,drag.at);
+    drag=null;b.style.zIndex='';b.firstChild.style.transform='';slots.forEach(s=>s.classList.remove('f-aim'))
+   }
+ }
+ refresh()
+}
+function designCrystal(host,p,update,fx){
+ const layers=['内枝','中枝','外枝'],lengths=['无','短','中','长'];
+ let branches=[0,0,0],gem=-1;
+ const history=[];
+ host.innerHTML='<div class="f-jewel f-crystal"><div class="f-tools"><strong>雪の結晶</strong><span></span><button class="f-reverse">撤销</button><button class="f-empty">重来</button></div>'+
+ '<div class="f-velvet"><svg viewBox="-100 -100 200 200" aria-label="雪花银坠工作台" role="img"><defs>'+
+ '<linearGradient id="f-ag" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#bcced9"/><stop offset=".59" stop-color="#fff"/><stop offset="1" stop-color="#a8c3d5"/></linearGradient></defs>'+
+ '<g fill="none" stroke="#bbded456" stroke-width=".5"><circle r="92"/><circle r="89" stroke-dasharray=".7 4.5"/><circle r="23" stroke-dasharray="2 2"/><circle r="42" stroke-dasharray="2 2"/><circle r="61" stroke-dasharray="2 2"/></g>'+
+ '<g class="f-stamp" stroke-linecap="round" stroke-linejoin="round"></g></svg></div>'+
+ '<div class="f-branches">'+layers.map((l,i)=>'<button class="f-branch" data-layer="'+i+'"></button>').join('')+'</div>'+
+ '<div class="f-palette" role="group" aria-label="镶嵌宝石">'+gemTones.map((c,i)=>'<button data-gem="'+i+'" aria-label="镶嵌'+['冰蓝','松绿','樱红','藤紫','琥珀'][i]+'宝石"><i style="--jewel:'+c+'"></i></button>').join('')+'</div><p aria-live="polite"></p></div>';
+ const get=q=>host.querySelector(q),undo=get('.f-reverse'),reset=get('.f-empty'),stamp=get('.f-stamp'),pad=get('.f-velvet');
+ function refresh(){
+  const active=branches.some(Boolean),ready=active&&gem>=0;
+  undo.disabled=!history.length;reset.disabled=!active&&gem<0;
+  get('p').textContent=!active?'点银枝或下方按钮，六个方向一起长出分枝。':gem<0?'再点同一层调整长度，选下方一颗宝石镶在中心。':'点雪花调整枝长，或换一颗宝石。';
+  let path='M0 -12V-81';
+  branches.forEach((n,j)=>{
+   const b=get('[data-layer="'+j+'"]');
+   b.setAttribute('aria-pressed',String(!!n));b.textContent=layers[j]+' · '+lengths[n];
+   if(n){const r=23+19*j,d=5+n*5;path+='M-'+d+' -'+(r+.85*d)+'L0 -'+r+'L'+d+' -'+(r+.85*d)}
+  });
+  host.querySelectorAll('[data-gem]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gem===gem)));
+  const arm='<path d="'+path+'" stroke="#87a3b5" stroke-width="6" fill="none"/><path d="'+path+'" stroke="url(#f-ag)" stroke-width="4.5" fill="none"/><path d="'+path+'" stroke="#f4fcff" stroke-width=".8" transform="translate(-1)" fill="none"/><circle cy="-81" r="5.1" fill="url(#f-ag)"/>';
+  stamp.innerHTML=Array.from({length:6},(_,i)=>'<g transform="rotate('+60*i+')">'+arm+'</g>').join('')+
+    '<circle r="16.5" fill="#112d32" stroke="url(#f-ag)" stroke-width="4"/>'+
+    (gem<0?'<path d="M-5 0H5M0 -5V5" stroke="#bbded4"/>':'<circle r="14" fill="'+gemTones[gem]+'"/><path d="M-14 0L-5 -12L10 -8L13 2L0 -3L-7 4Z" fill="#fff6"/><path d="M-14 0L-7 4L5 1L12 7L2 14L-8 11Z" fill="#13152e55"/><circle cx="-4" cy="-6" r="2.2" fill="#fff"/>');
+  const item=ready?describeKeepsake('silver.'+branches.join('')+'.'+gem):null;
+  update(item,{...p,branches:branches.slice(),gem:gemTones[gem]},!active?'银工　／　敲出银枝':'银工　／　镶嵌宝石')
+ }
+ function change(layer,g){
+  history.push([branches.slice(),gem]);if(history.length>60)history.shift();
+  if(layer>=0)branches[layer]=(branches[layer]+1)%4;
+  else if(g>=0)gem=g;
+  else{branches=[0,0,0];gem=-1}
+  fx('bead');refresh()
+ }
+ pad.onclick=e=>{
+  const r=pad.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)*200/r.width;
+  if(d<17)change(-1,(gem+1)%gemTones.length);
+  else if(d<=92)change(d<33?0:d<52?1:2)
+ };
+ host.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>change(+b.dataset.layer));
+ host.querySelectorAll('[data-gem]').forEach(b=>b.onclick=()=>change(-1,+b.dataset.gem));
+ undo.onclick=()=>{if(history.length)[branches,gem]=history.pop();refresh()};
+ reset.onclick=()=>change(-1,-1);
+ refresh()
+}
+
+// The bag and receipts show the chosen design even when several versions
+// of a workshop item have been packed. All inputs are validated catalog data.
+function handmadeIcon(p){
+ let art='';
+ const path=(d,c,w=1,fill='none')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const edge='#694a36';
+ if(p.beads){
+   p.beads.forEach((c,i)=>{
+    const x=(20-15*Math.sin(i*Math.PI/8)).toFixed(2),y=(21-15*Math.cos(i*Math.PI/8)).toFixed(2);
+    art+=dot(x,y,3,c)+dot(x-.8,y-1,.8,'#fff9')
+   })
+ }else if(p.profile){
+   const side=s=>p.profile.map((r,j)=>[20+s*(7+r),31-2.65*j].join(' '));
+   art=path('M'+side(-1).join('L')+'Q20 16 '+side(1).reverse().join('L')+'L26 34H14Z',edge,1,p.color)+
+    '<ellipse cx="20" cy="12.45" rx="'+(7+p.profile[7])+'" ry="3.8" fill="'+edge+'" stroke="'+p.accent+'" stroke-width="1.6"/>'+
+    path('M15 28Q20 30 25 28',p.accent)
+ }else if(p.branches){
+   let branch='M20 21V3';
+   p.branches.forEach((n,j)=>{
+    if(n){const d=n+1,y=16-4*j;branch+='M'+(20-d)+' '+(y-d)+'L20 '+y+'L'+(20+d)+' '+(y-d)}
+   });
+   for(let j=0;j<6;j++)art+='<g transform="rotate('+60*j+' 20 21)">'+path(branch,'#7194a5',1.8)+'</g>';
+   art+=dot(20,21,4.6,p.gem)+dot(18.5,19,.9,'#fffb')
+ }else if(p.type==='leather'){
+   art=path('M8 5H25V21Q36 22 36 32L34 36H6Z',edge,1,p.color)+
+    path('M7 6H25M17 10L24 17H17L24 10H17M17 17L24 23M24 17L17 23',p.accent,2.3)+path('M6 35H35',edge,3)
+ }else{
+   art='<circle cx="20" cy="18" r="13" fill="none" stroke="'+p.color+'" stroke-width="5"/><circle cx="20" cy="18" r="13" fill="none" stroke="'+p.accent+'" stroke-width="4.5" stroke-dasharray="2.5 4.3"/>'+
+    path('M20 31L15 39',p.color,2.5)+path('M20 31L25 39',p.accent,2.5)
+ }
+ return '<svg class="v-icon" viewBox="0 0 40 42" aria-hidden="true" style="stroke:none">'+art+'</svg>'
+}
+
+// Two hands-on projects. All coordinates are measured in the same 480×374
+// work surface, including the hit targets for touch, mouse and keyboard.
+function drawThreadCraft(host,p,onReady,fx){
+ const boot=p.type==='leather',a=p.color,b=p.accent;
+ const total=8,cream='#fff2cd',ink='#492f24',gold='url(#nt-gold)';
+ const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const line=(d,color,width,extra='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+ const shape=(d,c,edge='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+ const dot=(x,y,r,c,edge='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+ const group=(x,y,s,angle=0)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+s+'</g>';
+ const wood='url(#nt-maple)',grain='url(#nt-grain)',light='url(#nt-sheen)';
+ const bevel=(d,c,edge=ink)=>shape(d,c,edge,2)+shape(d,light);
+ const sew=d=>line(d,'#39170c66',3.4)+line(d,'#fff2c99c',1.7,'stroke-dasharray="4 5"');
+ const rivet=(x,y)=>dot(x,y+1.6,8,'#27150b66')+dot(x,y,7,gold,'#6f4427',1.3)+dot(x-1.7,y-2.3,2,'#fffcdf');
+ const strand=(d,c,w,animate=false)=>'<g'+(animate?' class="nt-new"':'')+'>'+
+   line(d,'#32190f8a',w+3,'transform="translate(1 2)"')+
+   line(d,c,w)+line(d,'#ffffff63',w*.25,'transform="translate(0 -1.5)"')+
+   line(d,'#200d0b30',w*.58,'stroke-linecap="butt" stroke-dasharray="1 4"')+'</g>';
+ const defs='<defs>'+
+  '<linearGradient id="nt-gold" x2=".8" y2="1"><stop stop-color="#a6682e"/><stop offset=".26" stop-color="#fff1b4"/><stop offset=".55" stop-color="#d2994f"/><stop offset=".83" stop-color="#895025"/><stop offset="1" stop-color="#e6ad55"/></linearGradient>'+
+  '<linearGradient id="nt-maple" x2=".9" y2=".2"><stop stop-color="#da965a"/><stop offset=".35" stop-color="#f5c58e"/><stop offset=".65" stop-color="#eab277"/><stop offset="1" stop-color="#c4864a"/></linearGradient>'+
+  '<linearGradient id="nt-sheen" x2="1" y2=".22"><stop stop-color="#301608" stop-opacity=".36"/><stop offset=".3" stop-color="#fff4cd" stop-opacity=".22"/><stop offset=".66" stop-color="#fff4cd" stop-opacity="0"/><stop offset="1" stop-color="#24100a" stop-opacity=".29"/></linearGradient>'+
+  '<pattern id="nt-grain" width="480" height="47" patternUnits="userSpaceOnUse">'+
+    range(9,i=>line('M-1 '+(i*5+1)+'q121 '+(7*Math.sin(i)).toFixed(1)+' 181 0t151 0t151 0',i%3?'#78472123':'#fffad03d',i%3?1:2))+'</pattern></defs>';
+ const desk='<rect width="480" height="374" fill="#d7ae81"/><rect width="480" height="374" fill="'+grain+'"/>'+
+  line('M0 105H480 M0 276H480','#85573766',2)+line('M0 107H480 M0 278H480','#ffe6b4aa',1.3);
+ // A small leather boot viewed from above. The five pairs of brass eyelets
+ // and initial horizontal stitch correspond to the matching turntable object.
+ function hole(row,right){return [240+(right?1:-1)*(56+row*3),250-45*row]}
+ function leather(){
+  const sole='M140 203Q134 149 121 65Q119 36 154 28Q239 4 326 28Q361 36 359 65L340 203Q361 259 347 298Q330 355 240 355Q150 355 133 298Q119 259 140 203Z';
+  const toe='M137 237Q162 273 240 270Q318 273 343 237Q370 332 240 340Q110 332 137 237Z';
+  const side='M136 46Q154 35 202 35Q182 119 212 252L198 274L148 253Q142 180 136 46Z';
+  const bobbin=bevel('M-25 -36H25V36H-25Z',b)+range(16,i=>line('M-24 '+(-32+i*4.2)+'l48 -3',i%2?'#4e250e40':'#ffffed66',2))+
+   [-1,1].map(s=>group(0,37*s,bevel('M-32 -6Q0 -10 32 -6V5Q0 10 -32 5Z',wood))).join('');
+  const punch=bevel('M-4 4L-8 -89L0 -130L8 -89L4 4Z','#b0aaa0')+bevel('M-11 0H11Q28 35 18 74Q0 96 -18 74Q-28 35 -11 0Z','#9c5632')+
+    bevel('M-12 -7H12V9H-12Z',gold)+line('M-17 20Q-10 38 -16 61','#ffd9a45c',3);
+  return strand('M51 101Q95 133 45 178T91 230',b,4)+group(54,81,bobbin,-17)+
+   group(424,220,punch,14)+rivet(422,50)+rivet(446,73)+rivet(398,78)+
+   '<g transform="translate(1 9)">'+shape(sole,'#2e110c5c')+'</g>'+
+   '<g transform="translate(0 5)">'+shape(sole,'#48281b','#261915',3)+'</g>'+
+   bevel(sole,a)+line(sole,'#f3c48f',2,'stroke-dasharray="3 6"')+
+   line('M136 57Q240 -1 344 57',b,18)+line('M136 54Q240 -4 344 54','#fff2ce77',3)+
+   bevel('M167 256Q196 96 193 44Q240 22 287 44Q284 96 313 256Z',a)+
+   shape('M168 252L184 62Q240 40 296 62L312 252Z','#32120755')+
+   [1,-1].map(s=>'<g transform="translate('+(s<0?480:0)+' 0) scale('+s+' 1)">'+bevel(side,a)+
+    sew('M146 59Q156 163 159 245M194 45Q177 122 204 251')+'</g>').join('')+
+   bevel(toe,a)+sew('M141 255Q168 284 240 280Q312 284 339 255')+
+   line('M219 313L236 292L254 313M245 302L254 295L269 313H211','#4622116b',3)+
+   line('M223 314H261','#fff7de70',1.6)+
+   range(10,i=>{const [x,y]=hole(Math.floor(i/2),i%2);return dot(x,y+2,14,'#3a170973')+dot(x,y,12,gold,'#573019',1.5)+dot(x,y,6.8,'#362219','#f3c390',1.4)})+
+   strand('M184 250Q240 260 296 250',b,8)
+ }
+ function stitch(i){
+  const r=Math.floor(i/2),s=hole(r,i%2),t=hole(r+1,!(i%2));
+  return {s,t,c:b,d:'M'+s+'Q240 '+(s[1]-14)+' '+t};
+ }
+ function bow(){
+  return strand('M172 70Q224 63 240 66Q261 68 308 70',b,8)+
+   strand('M190 119C254 56 298 15 308 43C322 80 196 75 174 48C157 20 230 44 291 109',b,8,true)+dot(240,63,9,b,ink,1.4)+dot(237,60,3,'#fff6bfaa')
+ }
+ // Three active bobbins, two empty grooves. Working an outside strand
+ // across the middle swaps their places before the next pick.
+ const pegs=[[54,268],[143,307],[240,319],[337,307],[426,268]];
+ function loom(){
+  const board='M30 33Q30 18 45 18H435Q450 18 450 33V263Q450 296 423 307Q240 384 57 307Q30 296 30 263Z';
+  const motif=line('M-12 8L0 -15L12 8H4L15 19H-15L-4 8Z M0 19V26','#73441f85',2.4);
+  return '<g transform="translate(0 10)">'+shape(board,'#53351fa3',ink,1.6)+'</g>'+
+   '<g transform="translate(0 5)">'+shape(board,'#a8673b',ink)+'</g>'+
+   bevel(board,wood)+shape(board,grain)+
+   line('M44 235V32H436V235M63 300Q240 373 417 300','#855332a1',1.9)+
+   group(78,72,motif)+group(402,72,motif)+
+   '<rect x="193" y="30" width="94" height="220" rx="18" fill="#83512e52" stroke="#7443229e" stroke-width="2"/>'+
+   range(8,i=>line('M174 '+(69+22*i)+'h12m108 0h12','#78401a8c',2.5))+
+   pegs.map(([x,y])=>dot(x,y+2,19,'#fce1a9')+dot(x,y,19,'#744124')+dot(x,y+1,13,'#57321f')).join('')+
+   dot(240,44,14,'none','#673d21',9)+dot(240,43,14,'none',gold,6)+rivet(240,37)
+ }
+ function bobbin(k,c){
+  const [x,y]=pegs[k];
+  return dot(x,y+3,24,'#32170942')+dot(x,y,22,wood,'#79451d',2)+dot(x,y,17,c,ink)+dot(x,y,13,light,'#fff0c577',2)+dot(x,y,8,c)+dot(x,y,4,gold)
+ }
+ function braid(done,dragging=false){
+  const dye=[a,b,a],x=[216,240,264];
+  let y=56,out='';
+  const edges=(j,k)=>'M'+x[j]+' '+y+'Q'+x[j]+' '+(y+10)+' '+x[k]+' '+(y+22);
+  for(let i=0;i<done;i++){
+    const source=i%2?2:0;
+    out+=strand(edges(2-source,2-source),dye[2-source],13)+strand(edges(1,source),dye[1],13)+strand(edges(source,1),dye[source],13,i===done-1);
+    [dye[source],dye[1]]=[dye[1],dye[source]];
+    y+=22
+  }
+  const k=done%2?2:0,index=k===0?3:1;
+  const frame={s:pegs[2*k],t:pegs[index],c:dye[k],origin:[x[k],y]};
+  if(done===total){
+   out+=strand('M224 230Q228 263 200 302',a,14)+strand('M256 230Q252 263 280 302',b,14)+
+     dot(200,302,12,gold,ink)+dot(280,302,12,gold,ink)+
+     range(3,i=>strand('M209 '+(225+i*10)+'q31 7 62 0',i%2?b:a,11))
+  }else for(let j=0;j<3;j++){
+   if(dragging&&j===k)continue;
+   const dest=pegs[j*2];
+   out+=strand('M'+x[j]+' '+y+'Q'+(dest[0]+x[j])*.5+' '+(y+55)+' '+dest,dye[j],10)+bobbin(j*2,dye[j])
+  }
+  out+=strand('M207 57Q240 62 273 57',b,10)+strand('M207 50Q240 55 273 50',a,10);
+  return {frame,out}
+ }
+ const label=boot?'穿鞋带':'编绳';
+ host.innerHTML='<div class="nt-thread"><div class="nt-toolbar">'+
+  '<span class="nt-status" role="status" aria-live="polite"></span><output></output></div>'+
+  '<div class="nt-pad"><svg viewBox="0 0 480 374" aria-hidden="true">'+defs+desk+(boot?leather():loom())+
+  '<g class="nt-made"></g><g class="nt-live"></g></svg>'+
+  '<button type="button" class="nt-start" data-thread-node="1">1</button>'+
+  '<button type="button" class="nt-end" data-thread-node="2">2</button></div>'+
+  '<div class="nt-footer"><span>拖动 ① 到 ②，或依次轻点</span>'+
+  '<button type="button" class="nt-undo">撤回</button><button type="button" class="nt-reset">重来</button></div></div>';
+ const $=s=>host.querySelector('.nt-'+s),panel=$('thread'),pad=$('pad'),start=$('start'),end=$('end'),undo=$('undo'),reset=$('reset'),live=$('live'),made=$('made'),status=$('status');
+ let count=0,step,grab=null,active=false,fromKey=false;
+ const completed=()=>count===total;
+ function message(){
+  if(completed())return boot?'鞋带系好了':'编绳已收好';
+  const side=count%2?'右':'左',other=count%2?'左':'右';
+  if(boot)return active?'穿进'+other+'上方的鞋孔':'从'+side+'边斜穿到'+other+'上方';
+  return active?'放进'+other+'边的空槽':side+'线压过中线，移到'+other+'边'
+ }
+ function position(el,pt){
+  el.style.left=pt[0]/4.8+'%';el.style.top=pt[1]/3.74+'%'
+ }
+ function guide(point){
+  const [x,y]=step.s,[u,v]=step.t;
+  const d='M'+x+' '+y+'Q'+((x+u)*.5)+' '+((v+y)*.5-(boot?12:34))+' '+u+' '+v;
+  const indicator=line(d,'#49332b9e',6)+line(d,cream,3.5,'stroke-dasharray="7 8"');
+  if(point){
+    const origin=step.origin||step.s;
+    live.innerHTML=indicator+strand('M'+origin+'Q'+((origin[0]+point[0])*.5)+' '+((origin[1]+point[1])*.5+13)+' '+point,step.c,boot?8:10)+dot(...point,9,step.c,'#fff',2)
+  }else live.innerHTML=indicator
+ }
+ function render(){
+  active=false;grab=null;
+  panel.classList.remove('nt-active','nt-grab','nt-over');
+  const ready=completed();
+  start.hidden=end.hidden=ready;undo.disabled=reset.disabled=!count;
+  if(boot){
+   step=ready?null:stitch(count);
+   made.innerHTML=range(count,i=>strand(stitch(i).d,b,8.5,i===count-1))+(ready?bow():'')
+  }else{
+   const {out,frame}=braid(count);
+   made.innerHTML=out;step=frame
+  }
+  if(ready)live.innerHTML='';
+  else{
+   position(start,step.s);position(end,step.t);guide();
+   start.setAttribute('aria-label','① 拿起'+(count%2?'右':'左')+(boot?'边鞋带':'线轴'));
+   end.setAttribute('aria-label','② '+(boot?'穿进':'放进')+(count%2?'左':'右')+(boot?'上方鞋孔':'侧空槽'))
+  }
+  status.textContent=message();panel.querySelector('output').textContent=count+' / '+total;
+  $('footer').querySelector('span').textContent=ready?'完成后可以转动查看成品':'拖动 ① 到 ②，或依次轻点';
+  onReady(ready,count,total)
+ }
+ function select(){
+  if(completed())return;
+  active=true;panel.classList.add('nt-active');
+  status.textContent=message();
+  const [x,y]=step.s,[u,v]=step.t;
+  guide([x+(u-x)*.27,y+(v-y)*.27-6])
+ }
+ function finish(){
+  if(completed())return;
+  if(!active){
+    status.textContent='请先点 ① 拿起'+(boot?'鞋带':'线轴');
+    return
+  }
+  count++;fx('paper');render();
+  if(fromKey)(completed()?undo:start).focus({preventScroll:true});
+  fromKey=false
+ }
+ function coordsOf(e){
+  const r=pad.getBoundingClientRect();
+  return [(e.clientX-r.left)*480/r.width,(e.clientY-r.top)*374/r.height]
+ }
+ function near(point){
+  const [x,y]=step.t;
+  return Math.hypot(point[0]-x,point[1]-y)<Math.max(35,24*480/pad.clientWidth)
+ }
+ start.onpointerdown=e=>{
+  if(completed()||grab||e.button!==0||!e.isPrimary)return;
+  e.preventDefault();fromKey=false;start.setPointerCapture(e.pointerId);
+  grab={id:e.pointerId,moved:false,first:coordsOf(e)};select()
+ };
+ start.onpointermove=e=>{
+  if(!grab||grab.id!==e.pointerId)return;
+  const pt=coordsOf(e);
+  if(!grab.moved){
+    if(Math.hypot(pt[0]-grab.first[0],pt[1]-grab.first[1])<6)return;
+    grab.moved=true;panel.classList.add('nt-grab');
+    if(!boot)made.innerHTML=braid(count,true).out
+  }
+  panel.classList.toggle('nt-over',near(pt));guide(pt)
+ };
+ start.onpointerup=e=>{
+  if(!grab||grab.id!==e.pointerId)return;
+  const drop=near(coordsOf(e)),moved=grab.moved;grab=null;
+  panel.classList.remove('nt-over','nt-grab');
+  if(drop)finish();
+  else if(moved){
+    if(!boot)made.innerHTML=braid(count).out;
+    select();status.textContent=boot?'再靠近 ② 鞋孔，或点一下':'再靠近 ② 空槽，或点一下'
+  }
+ };
+ start.onpointercancel=start.onlostpointercapture=e=>{
+  if(grab&&grab.id===e.pointerId)render()
+ };
+ // A pointer click follows pointerup. Only assistive / key-generated clicks
+ // need a second entry point, so a drop cannot pick up the next strand.
+ start.onclick=e=>{if(e.detail===0){fromKey=true;select();end.focus({preventScroll:true})}};
+ end.onclick=finish;
+ undo.onclick=()=>{if(count){count--;render()}};
+ reset.onclick=()=>{count=0;render()};
+ pad.setAttribute('role','group');pad.setAttribute('aria-label',label+'工作台');
+ render()
+}
+
+// Profile samples match the souvenir's lathe mesh, from the foot up to the lip.
+// A cutting pass only removes material. Smoothing limits adjacent changes so
+// every shape, including a very narrow foot, can be hollowed without undercuts.
+function drawBowlCraft(host,p,onReady,fx){
+ const html='<div class="lathe"><div class="lathe-top"><strong></strong><span></span></div>'+
+  '<div class="lathe-pad"><canvas class="lathe-work" width="1200" height="672" tabindex="0" aria-label="木碗车床，拖动或轻点木料。方向键上下选择位置，空格操作。"></canvas></div>'+
+  '<div class="lathe-tip" role="status"></div><div class="lathe-keys">'+
+  ['cut','sand','rub','undo','reset'].map((key,i)=>'<button type="button" class="lathe-'+key+'">'+['试削一刀','开始打磨','擦亮','撤销','重来'][i]+'</button>').join('')+
+  '</div></div>';
+ host.innerHTML=html;
+ const find=s=>host.querySelector('.lathe-'+s),cv=find('work'),g=cv.getContext('2d'),tip=find('tip'),title=host.querySelector('strong'),badge=host.querySelector('.lathe-top span');
+ const {PI,sin,cos,max,min,round,abs}=Math,T=PI*2,clamp=(x,a,b)=>min(b,max(a,x));
+ const X=264,ys=j=>231-j*22,rs=i=>(.44+.065*i)*158,minimum=[0,0,1,2,3,4,5,6];
+ let profile,mask,stage,hover=1,hand=null,history=[],shavings=[],pulse=0,phase=0,scheduled=false,previousTime=0;
+ const count=()=>Number(!!(mask&1))+Number(!!(mask&2))+Number(!!(mask&4)),band=j=>j<2?0:j<5?1:2;
+ const ready=()=>profile[7]-profile[0]>=3&&profile[2]<9;
+ const snapshot=()=>[profile.slice(),mask,stage,hover];
+ function reset(){
+  profile=Array(8).fill(9);mask=0;stage=0;hover=1;history=[];shavings=[];hand=null;pulse=0;update()
+ }
+ function update(){
+  const finished=mask===7,n=count();
+  title.textContent=finished?'木碗已磨亮':stage?'二　打磨上光':'一　旋削木坯';
+  badge.textContent=finished?'完成':stage?n+' / 3':ready()?'可以打磨':'胡桃木';
+  tip.textContent=finished?'木纹露出来了。看看你的碗沿和弧度，还可以撤销。':stage?'在碗口、碗身、碗底来回擦，点按也能磨亮。':
+   ready()?'继续修出喜欢的弧线，或开始打磨。':'拖动刻刀向内削薄碗底，也可轻点木料。';
+  find('cut').hidden=find('sand').hidden=!!stage;
+  find('cut').disabled=profile.every((r,i)=>r===minimum[i]);
+  find('sand').disabled=!ready();
+  find('rub').hidden=!stage||finished;
+  find('rub').textContent='擦亮'+(mask&4?mask&2?'碗底':'碗身':'碗口');
+  find('undo').disabled=!history.length;
+  find('reset').disabled=!history.length&&!mask;
+  onReady(finished?profile.slice():null,profile.slice(),n);
+  redraw()
+ }
+ function chip(x,y){
+  pulse=1;
+  for(let k=0;k<10;k++){
+   const q=Math.random;shavings.push({x,y,u:15+130*q(),v:-110*q()-32,spin:q()*6.28,life:1,s:4+q()*9})
+  }
+  if(shavings.length>70)shavings.splice(0,shavings.length-70)
+ }
+ function act(j,target,remember=true){
+  if(mask===7)return false;
+  const before=snapshot();hover=j;
+  if(stage){
+   const bit=1<<band(j);if(mask&bit)return false;
+   mask|=bit;pulse=1
+  }else{
+   const value=clamp(round(target),minimum[j],profile[j]);
+   if(value===profile[j])return false;
+   profile[j]=value;
+   for(let k=j-1;k>=0;k--)profile[k]=min(profile[k],profile[k+1]);
+   for(let k=j+1;k<8;k++)profile[k]=min(profile[k],profile[k-1]+2);
+   chip(X+rs(value),ys(j))
+  }
+  if(remember)history.push(before);
+  if(remember||stage)fx?.('paper');
+  update();return true
+ }
+ function suggested(){
+  // An alternative for taps and assistive technology. Let the operator
+  // progressively carve the foot, curve and shoulder, then fine-tune.
+  const pass=[[0,7],[2,7],[0,4],[3,7],[1,5],[4,8],[2,6],[5,8]].find(([j,r])=>profile[j]>r);
+  if(pass)act(...pass);
+  else{
+    const j=profile.findIndex((v,i)=>v>minimum[i]);
+    if(j>=0)act(j,profile[j]-1)
+  }
+ }
+ find('cut').onclick=suggested;
+ find('sand').onclick=()=>{
+  if(!ready()||stage)return;
+  history.push(snapshot());stage=1;hover=6;shavings=[];pulse=0;update()
+ };
+ find('rub').onclick=()=>act(mask&4?mask&2?0:3:6);
+ find('reset').onclick=reset;
+ find('undo').onclick=()=>{
+  if(!history.length)return;
+  [profile,mask,stage,hover]=history.pop();hand=null;shavings=[];pulse=0;update()
+ };
+ function coord(e){
+  const r=cv.getBoundingClientRect();
+  return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*336/r.height]
+ }
+ function apply(x,y){
+  const j=clamp(round((231-y)/22),0,7);hover=j;
+  const radius=abs(x-X);
+  const cut=(radius/158-.44)/.065;
+  if(stage&&radius>rs(profile[j])+45)return;
+  const changed=act(j,cut,!hand.did);
+  hand.did=hand.did||changed;redraw()
+ }
+ cv.onpointerdown=e=>{
+  if(hand||mask===7||e.button>0)return;
+  const [x,y]=coord(e),dx=x-X-rs(profile[hover]),dy=y-ys(hover);
+  const tool=!stage&&dx>=-15&&abs(dy-.33*dx)<=34;
+  // Grabbing the handle, rather than the tip, preserves the initial grip.
+  // A small movement of the handle immediately moves the cutting edge.
+  hand={id:e.pointerId,x,y,did:false,tool,offsetX:tool?dx:0,offsetY:tool?dy:0};
+  cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});
+  if(stage)apply(x,y)
+ };
+ cv.onpointermove=e=>{
+  if(!hand||e.pointerId!==hand.id)return;
+  const [x,y]=coord(e);
+  if(abs(x-hand.x)+abs(y-hand.y)<3)return;
+  const n=max(1,Math.ceil(abs(y-hand.y)/12));
+  for(let i=1;i<=n;i++)apply(x-hand.offsetX,hand.y+(y-hand.y)*i/n-hand.offsetY);
+  hand.x=x;hand.y=y
+ };
+ cv.onpointerup=e=>{
+  if(hand?.id!==e.pointerId)return;
+  const [x,y]=coord(e),row=clamp(round((231-y)/22),0,7);
+  if(!hand.did&&!stage&&(hand.tool||abs(x-X)<rs(profile[row])+25&&y>42&&y<269)){
+   if(hand.tool)suggested();else if(profile[row]>minimum[row])act(row,profile[row]-1);else suggested()
+  }
+  hand=null;redraw()
+ };
+ cv.onpointercancel=cv.onlostpointercapture=e=>{if(hand?.id===e.pointerId)hand=null};
+ cv.onkeydown=e=>{
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){hover=clamp(hover+(e.key==='ArrowUp'?1:-1),0,7);redraw()}
+  else if(e.key===' '||e.key==='Enter')act(hover,profile[hover]-1);
+  else return;
+  e.stopPropagation();e.preventDefault()
+ };
+ // The body is projected as a stack of turned rings. The animated grain
+ // follows its changing contour and the same radii drive the 3D keepsake.
+ function grad(x,y,a,b,...colors){
+  const m=g.createLinearGradient(x,y,a,b);
+  colors.forEach((c,i)=>m.addColorStop(i/(colors.length-1),c));return m
+ }
+ function oval(x,y,w,h,col){
+  g.beginPath();g.ellipse(x,y,w,h,0,0,T);g.fillStyle=col;g.fill()
+ }
+ function line(x,y,a,b,c,d=1){
+  g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=c;g.lineWidth=d;g.stroke()
+ }
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function plate(y,r,h,c){
+  rect(X-r,y,r*2,h,c);oval(X,y+h,r,r*.169,c);oval(X,y,r,r*.169,'#6c7b70')
+ }
+ function ring(t){
+  const j=clamp(t,0,7),k=min(6,Math.floor(j)),u=j-k;
+  return [ys(t),rs(profile[k]+(profile[k+1]-profile[k])*u)]
+ }
+ function arc(j,rev=false){
+  const [y,r]=ring(j);g.ellipse(X,y,r,r*.19,0,rev?0:PI,rev?PI:0,!rev)
+ }
+ function strip(lo,hi){
+  g.beginPath();arc(hi);
+  for(let j=Math.ceil(hi)-1;j>lo;j--)g.lineTo(X+rs(profile[j]),ys(j));
+  arc(lo,true);
+  for(let j=Math.floor(lo)+1;j<hi;j++)g.lineTo(X-rs(profile[j]),ys(j));
+  g.closePath()
+ }
+ function body(){
+  strip(0,7);g.save();g.clip();
+  const r=rs(profile[7]);
+  rect(0,0,600,330,grad(X-r,0,X+r,0,'#7a452a','#c28a59','#dfae74','#d19353','#aa683d','#88492e','#5a2e23'));
+  for(let i=0;i<58;i++){
+   const j=i/7-1,[y,r]=ring(j);
+   g.beginPath();
+   for(let k=0;k<=40;k++){
+    const a=PI*k/40,v=phase+a+i*.025,w=(sin(v*4+.28*i)+.6*sin(v*9+i*.28))*(1.2+.3*cos(i*.64));
+    g.lineTo(X-r*cos(a),y+r*.19*sin(a)+w)
+   }
+   g.strokeStyle=i%3?'#68341c44':'#fff4c537';g.lineWidth=i%5?1.2:2.2;g.stroke()
+  }
+  for(let i=0;i<3;i++)if(mask&1<<i){
+    const [a,b]=[[0,1.5],[1.5,4.5],[4.5,7]][i];
+    strip(a,b);g.fillStyle=grad(X-r,0,X+r,0,'#4d251fa9','#ffbd417d','#ffffd992','#d871197a','#8018087f','#502123b6','#2c100fb5');g.fill();
+    arcHighlight(b,'#ffdc9f',2)
+  }
+  if(!stage&&hover>0&&hover<7)arcHighlight(hover,'#fff1cb91',2.5);
+  g.restore();
+  for(let j=0;j<=7;j++){
+   const [y,w]=ring(j);oval(X-w,y,3.3,3.3,mask&1<<band(j)?'#fff6d1':'#edce9c')
+  }
+  oval(X,ys(7),r,r*.19,grad(X-r,0,X+r,0,'#a06843','#f4bf82','#cd8549','#dfa96a'));
+  oval(X,ys(7),r-11,(r-11)*.174,grad(0,49,0,103,'#4d2419','#804024','#c57d42'));
+  for(let i=1;i<6;i++){
+   g.beginPath();g.ellipse(X,79+3*i,r-15-i*9,(r-16-i*12)*.13,0,PI,2*PI);
+   g.strokeStyle='#f4be793d';g.lineWidth=1.6;g.stroke()
+  }
+  arcHighlight(7,mask&4?'#fff2b0':'#edbc82',3)
+ }
+ function arcHighlight(j,c,w){g.beginPath();arc(j);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function tool(){
+  if(mask===7){
+   for(const [x,y] of [[387,76],[148,128],[416,54]]){
+    const k=8+3*sin(phase*4+x);g.save();g.translate(x,y);g.fillStyle='#fff9d2';g.beginPath();
+    for(let i=0;i<8;i++){let a=PI*i/4,r=i%2?k*.27:k*1.5;g.lineTo(cos(a)*r,sin(a)*r)}
+    g.fill();g.restore()
+   }
+   return
+  }
+  const [y,r]=ring(hover),u=X+r;
+  g.save();g.translate(u,y);g.rotate(.32);
+  g.shadowColor='#34120966';g.shadowBlur=9;g.shadowOffsetY=5;
+  if(stage){
+   rect(-47,-23,84,56,'#955733');rect(-50,-31,84,56,'#e2b77c');
+   for(let t=-25;t<22;t+=4)line(-44,t,28,t,'#a87f4d',1);
+   rect(-17,-38,21,71,'#496459')
+  }else{
+   rect(0,-11,88,22,grad(0,-11,0,11,'#846b55','#f6f5df','#adbcaf','#696762'));
+   rect(71,-19,104,38,grad(0,-19,0,19,'#693625','#c78451','#94492d','#512827'));
+   oval(174,0,17,19,'#773f2a');
+   rect(61,-16,25,32,grad(0,-16,0,16,'#af7935','#ffde94','#be8034','#925226'))
+  }
+  g.shadowBlur=g.shadowOffsetY=0;g.restore();
+  if(!stage){
+   const tx=u-22,offset=5*sin(phase*5);
+   line(tx,y,tx-42+offset,y,'#fff6d9',3.5);
+   line(tx-42+offset,y,tx-31+offset,y+9,'#fff6d9',3.5);
+   line(tx-42+offset,y,tx-31+offset,y-9,'#fff6d9',3.5)
+  }
+ }
+ function render(ms){
+  scheduled=false;
+  if(!host.isConnected||!cv.isConnected)return;
+  const dt=min(.068,(ms-previousTime)*.001);previousTime=ms;
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced)phase+=dt*(stage?.39:1.55+pulse*1.46);
+  g.setTransform(2,0,0,2,0,0);
+  rect(0,0,600,336,grad(0,0,600,336,'#183c39','#30574e','#1a3835'));
+  for(let j=0;j<10;j++)line(54,58+j*21,54+(j%3?11:24),58+j*21,'#d1c7a678',1.3);
+  line(54,58,54,248,'#cecebb58');
+  rect(0,252,600,84,grad(0,252,0,336,'#866044','#543929'));
+  for(let j=0;j<4;j++)line(0,255+j*24,600,255+j*24,'#37221470',1.7);
+  oval(X,295,192,30,'#261f20a3');
+  plate(258,149,21,grad(115,0,413,0,'#263c3b','#82928b','#293435'));
+  for(let i=0;i<18;i++){
+   let a=phase+T*i/18;
+   if(sin(a)>0)line(X+148*cos(a),265+25*sin(a),X+148*cos(a),274+25*sin(a),'#ced8c48e',2)
+  }
+  plate(243,95,14,grad(169,0,359,0,'#555b5a','#dad7c2','#47534f'));
+  rect(X-62,228,124,13,'#68371e');oval(X,241,62,11,'#92542b');body();tool();
+  if(!reduced)for(let s of shavings){
+   s.x+=s.u*dt;s.y+=s.v*dt;s.v+=425*dt;s.life-=dt*1.21;
+   g.save();g.translate(s.x,s.y);g.rotate(s.spin+5*s.life);
+   g.beginPath();g.arc(0,0,s.s*.55,0,PI*1.42);g.strokeStyle='#ffd297';g.globalAlpha=clamp(s.life,0,1);g.lineWidth=2.9;g.stroke();g.restore()
+  }
+  shavings=shavings.filter(s=>s.life>0);pulse=max(0,pulse-dt*2);
+  if(!reduced&&(mask!==7||pulse>.005||shavings.length))redraw()
+ }
+ function redraw(){if(!scheduled){scheduled=true;requestAnimationFrame(render)}}
+ reset()
+}
 
 // This is the only implementation of the walking HUD. Labels, destinations, artwork
 // and callbacks belong to a scene, never its markup, positions or input bindings.
@@ -2219,7 +3034,7 @@ function createWalkSound({root,life,announce,profile,thirdPerson,isRaining}){
  const {tracks,ambience,bell:bellKey,notes}=profile;
  const opener=$('#sound-open'),pane=$('#sound-panel'),toggle=$('#sound-toggle'),label=$('#sound-label'),note=$('#sound-note');
  const sliders={music:$('#sound-music'),nature:$('#sound-nature'),steps:$('#sound-steps')};
- const surfaceTag=$('#sound-surface'),floorNames={snow:'积雪',stone:'石板路',timber:'木地板'};
+ const surfaceTag=$('#sound-surface'),floorNames={snow:'积雪',stone:'石板路',timber:'木地板',water:'温泉池'};
  const natureLabel=pane.querySelector('label[for="sound-nature"]');
  if(natureLabel?.lastChild?.nodeType===3)natureLabel.lastChild.nodeValue=profile.environment;
  const settings=journey.read(storageKey);
@@ -2317,9 +3132,28 @@ function createWalkSound({root,life,announce,profile,thirdPerson,isRaining}){
    if(gains.rain)glide(gains.rain.gain,rain?.53:0,.29)
    profile.mix({glide,levels,gains,nature})
  }
- // Six separate landings per surface, alternating feet.
+ // Recorded stone and wood steps, synthesized snow and water.
  function footfall(surface,side){
    if(muted||!levels.steps||!prepared||ctx.state!=='running'||document.hidden)return;
+   if(surface==='water'){
+     // A short wash followed by a few bubbles. Use the footstep bus so the
+     // traveller can silence wading while keeping the bamboo stream audible.
+     const rate=ctx.sampleRate,b=ctx.createBuffer(1,floor(rate*.4),rate),a=b.getChannelData(0);
+     let low=0;
+     for(let i=0;i<a.length;i++){
+       const t=i/rate;
+       low+=.12*((Math.random()*2-1)-low);
+       a[i]=.44*low*Math.min(1,t*27)*Math.exp(-10*t)*(.72+.28*sin(t*57+side))
+     }
+     for(let j=0;j<5;j++){
+       const start=floor(rate*(j*.044+.026*Math.random())),freq=230+640*Math.random();
+       for(let i=start;i<start+.108*rate;i++){
+         const t=(i-start)/rate;
+         a[i]+=.043*sin(TAU*freq*t*(1+t*2.3))*Math.min(1,t*280)*Math.exp(-45*t)
+       }
+     }
+     const src=ctx.createBufferSource();src.buffer=b;src.connect(gains.steps);src.onended=()=>src.disconnect();src.start();return
+   }
    if(surface==='snow'){
      const t=ctx.currentTime,b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.24),ctx.sampleRate),a=b.getChannelData(0);
      let low=0;
@@ -2462,6 +3296,9 @@ function createWalkSound({root,life,announce,profile,thirdPerson,isRaining}){
    }
    if(type==='splash'){hit(0,590,.11,.074,0,1.57);hit(.045,1380,.17,.091,1.3,.62);hit(.083,810,.094,.036,0,1.43)}else if(type==='door'){hit(0,270,.14,.22,1.6);hit(.08,1818,.62,.044);hit(.123,2772,.43,.022)}else if(type==='camera'){hit(0,820,.042,.22,1.2);hit(.08,1430,.063,.32,2.1);hit(.105,465,.08,.076,1.6)}else if(type==='coin'){
      for(const k of [0,.126,.18]){hit(k,2213,.29,k?.064:.15);hit(k,3264,.15,.045);hit(k,833,.078,.34,1.4)}
+   }else if(type==='bead'){
+     const f=1860+Math.random()*320;
+     hit(0,f,.115,.035);hit(0,f*1.72,.063,.016);hit(.016,1230,.041,.04,1.6)
    }else if(type==='shake'){
      for(let j=0;j<17;j++){let t=.034*(j%8)+.246*(j>7)+Math.random()*.02;hit(t,1000+Math.random()*1200,.058,.285,3);hit(t,450+Math.random()*350,.026,.048)}
    }else if(type==='water'){
@@ -2719,7 +3556,7 @@ const journey=(()=>{
   window.addEventListener('keydown',e=>{
    if(e.code==='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&rail.getClientRects().length)open()
   });
-  mount(['furano','hokkaido','onsen','ningle'].includes(city)||/furano\.html$/i.test(location.pathname)?'furano':tokyo?'tokyo':'kyoto')
+  mount(['furano','hokkaido','onsen','ningle','craft'].includes(city)||/furano\.html$/i.test(location.pathname)?'furano':tokyo?'tokyo':'kyoto')
  }
  return {begin,open,balance,saveBalance,read,store}
 })();
@@ -6042,10 +6879,17 @@ function avatar(a,phase,walk){
         const t=j*PI/3;
         rod(at(0,.661,.183),at(.066*sin(t),.661+.066*cos(t),.183),.009,'#f4fcff',5)
       }
+      if(o.gem)ell(0,.661+bounce,.196,.024,.024,.016,o.gem,7,5)
     }else if(o.type==='leather'){
       stroke([at(-.106,.718,-.323),at(-.158,.66,-.355),at(-.147,.596,-.355)],.008,o.accent);
       box(-.147,.556+bounce,-.355,.078,.094,.056,o.color);box(-.169,.506+bounce,-.355,.119,.053,.06,o.color);
       box(-.169,.479+bounce,-.355,.132,.017,.067,o.accent)
+    }else if(o.type==='slow'){
+      const colors=o.beads||[o.color,o.accent,'#5099a8','#dfae55','#d86b52','#fff4d8'];
+      for(let i=0;i<(o.beads?16:20);i++){
+       const t=i*PI/(o.beads?8:10);
+       ell(-.123-.072*sin(t),.593+bounce+.077*cos(t),-.361,.015,.015,.015,colors[i%colors.length],7,4)
+      }
     }else if(o.type==='workshop'){
       for(let j=0;j<18;j++){
         let point=i=>at(-.123+.066*sin(i*PI/9),.593+.074*cos(i*PI/9),-.356);
@@ -9450,16 +10294,36 @@ const keepsakeView=(()=>{
      height=.356;foot=.869;tilt=.895;angle=.19;
      if(p.type==='slow'){
       ring(.168,.868,.028);
-      for(let i=0;i<20;i++){
+      if(p.beads){
+       angle=0;tilt=1.19;
+       p.beads.forEach((color,i)=>{
+        if(!color)return;
+        const t=i*tau/16;
+        bead(-.868*sin(t),.166,-.868*cos(t),.163,color,1)
+       })
+      }else for(let i=0;i<20;i++){
        const t=i*tau/20;
        bead(.868*sin(t),.166,.868*cos(t),i%2?.108:.156,[a,b,'#5099a8',gold,'#d86b52',cream][i%6],i%6===3?2:1)
       }
      }else{
-      for(let s of pair)tube(416,t=>{
-       const R=.831+s*.039*cos(23*t*tau);
-       return [R*sin(t*tau),.118+s*.039*sin(23*t*tau),R*cos(t*tau)]
+      const end=p.progress??1;
+      if(end<1)ring(.118,.831,.011,'#bfab87',8);
+      if(end>0&&(p.made||p.study)){
+       // A three-strand braid traverses a figure eight in cross section.
+       // Independent phases let the outer strands pass over the centre.
+       for(let j=0;j<3;j++)tube(Math.ceil(440*end),t=>{
+        const phi=t*end*tau,q=phi*13+j*tau/3,R=.831+.078*sin(q);
+        return [R*sin(phi),.118+.036*sin(2*q),R*cos(phi)]
+       },.036,j===0?b:a,8)
+      }else if(end>0)for(let s of pair)tube(Math.ceil(416*end),t=>{
+       const phi=t*end*tau,R=.831+s*.039*cos(23*phi);
+       return [R*sin(phi),.118+s*.039*sin(23*phi),R*cos(phi)]
       },.042,s===1?a:b,8);
-      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.095*cos(t*tau)],.026,j%2?a:b,8);
+      if(end<1){
+       bead(.831*sin(tau*end),.118,.831*cos(tau*end),.074,gold,2);
+       break
+      }
+      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.123*cos(t*tau)],.026,j%2?a:b,8);
       for(let s of pair){
        tube(20,t=>[s*(.032+.294*t),.102+.067*sin(PI*t),.844+.436*t],.035,s===1?b:a,8);
        bead(.326*s,.102,1.28,.078,gold,2)
@@ -9473,6 +10337,14 @@ const keepsakeView=(()=>{
       const t=tau*j/6,at=(d,x=0)=>[d*sin(t)+x*cos(t),.904+d*cos(t)-x*sin(t),0];
       stroke(at(.081),at(.802),.038,steel,2);
       for(const s of pair){
+       if(p.branches){
+        p.branches.forEach((n,k)=>{
+         if(!n)return;
+         const d=.23+.19*k,l=.05+n*.05,q=at(d+l*.85,s*l);
+         stroke(at(d),q,.028,steel,2);bead(...q,.029,steel,2)
+        });
+        continue
+       }
        for(const d of [.372,.57]){
         stroke(at(d),at(d+.154,s*.172),.031,steel,2);
         bead(...at(d+.154,s*.172),.042,steel,2)
@@ -9481,12 +10353,12 @@ const keepsakeView=(()=>{
       }
       bead(...at(.809),.06,steel,2)
      }
-     eyelet(0,.904,0,.17,.038,steel);bead(0,.904,.037,.148,a);
+     eyelet(0,.904,0,.17,.038,steel);if(!p.branches||p.gem)bead(0,.904,.037,.148,p.gem||a);
      eyelet(0,1.848,0,.106,.026,steel);
      for(let s of pair)tube(38,t=>[s*.424*t,1.928+.33*t,.072-.151*t],.021,steel,2);break
     }
     case 'leather':{
-     height=1.825;angle=-.882;tilt=.37;
+     height=1.825;angle=p.study?-.19:-.7;tilt=p.study?.19:.37;
      oval(0,.142,.073,.491,.144,.932,dark);
      oval(0,.366,.303,.476,.319,.661,a,8);
      const collar=(u,v)=>[.428*sin(tau*u),.17+1.422*v,-.363+.479*cos(tau*u)];
@@ -9494,10 +10366,21 @@ const keepsakeView=(()=>{
      oval(0,1.577,-.363,.393,.08,.467,dark);
      tube(72,t=>collar(t,1),.081,b,8);
      tube(72,t=>[.47*cos(t*tau),.216,.071+.897*sin(t*tau)],.018,honey,8);
+     const done=Math.round((p.progress??1)*8);
+     stroke([-.164,.692,.14],[.164,.692,.14],.024,b,8);
      for(let j=0;j<5;j++)for(const s of pair){
       const y=.692+.153*j;
-      bead(.164*s,y,.086,.057,gold,2);
-      stroke([.164*s,y,.12],[-.164*s,y+.148,.12],.025,b,8)
+      eyelet(.164*s,y,.095,.043,.016);
+      if(2*j+(s>0?1:0)<done)
+       tube(14,t=>[.164*s*(1-2*t),y+.153*t,.103+(.06+s*.028)*sin(PI*t)],.024,b,8)
+     }
+     if(done===8){
+      for(const s of pair){
+       stroke([.164*s,1.304,.105],[0,1.365,.153],.023,b,8);
+       tube(22,t=>[s*.262*sin(PI*t),1.365+.064*sin(t*tau)+.021*sin(PI*t),.169+.028*sin(PI*t)],.021,b,8);
+       tube(14,t=>[s*(.19*t+.033*sin(t*PI)),1.37-.257*t,.17+.053*sin(t*PI*.5)],.021,b,8)
+      }
+      bead(0,1.365,.168,.051,b,8)
      }
      eyelet(0,1.646,-.83,.146,.029);break
     }
@@ -9532,6 +10415,16 @@ const keepsakeView=(()=>{
     }
     case 'wood':{
      height=.914;tilt=.653;foot=.52;
+     if(p.profile){
+      const wall=p.profile.map((r,j)=>[.105+.108*j,.44+.065*r]),R=wall[7][1];
+      const inside=wall.slice(1).reverse().map(([y,r])=>[y,r-.083]);
+      const tone=p.rough?['#b68b62','#b78051','#ab7040'][Math.round(3*p.progress)]||a:a;
+      tilt=p.study?.265:.56;
+      wheel([[.005,.001],[.005,.398],[.093,.398],...wall,[.884,R-.014],[.888,R-.068],...inside,[.196,.285],[.196,.001]],tone,7);
+      ring(.884,R-.041,.029,b,7);
+      if(!p.rough)ring(.099,.4,.014,honey,7);
+      break
+     }
      wheel([[.005,.001],[.005,.408],[.097,.431],[.161,.537],[.234,.695],[.361,.836],[.592,.952],[.861,1.023],[.897,1.018],[.897,.955],[.617,.886],[.398,.739],[.286,.558],[.22,.32],[.218,.001]],a,7);
      ring(.881,.987,.034,b,7);ring(.758,.998,.014,gold,2);
      for(let j=0;j<10;j++){
@@ -9787,13 +10680,16 @@ const keepsakeView=(()=>{
  }
  function stop(){
    if(!session)return;
-   session.dispose();session=null
+   session.dispose();session=null;label=null
  }
+ let label;
  function show(canvas,product){
-   stop();
+   const old=label;stop();
    const ctx=canvas.getContext('2d');
    if(!ctx)return;
-   const mesh=sculpt(product),tile=paint(product);
+   const mesh=sculpt(product);
+   const tile=product.study&&old?.canvas===canvas?old.tile:paint(product);
+   label=product.study?{canvas,tile}:null;
    let target;
    try{
     if(!gpu||gpu.g.isContextLost())gpu=makeGPU();
@@ -9804,7 +10700,7 @@ const keepsakeView=(()=>{
    }catch{target=null}
    let w=0,h=0,yaw=mesh.angle-.23,pitch=mesh.tilt,raf=0,spin=true,drag=null,born=performance.now(),previous=-100;
    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-   if(reduced){spin=false;yaw=mesh.angle}
+   if(reduced||product.study){spin=false;yaw=mesh.angle}
    function draw(){
     if(!w||!h)return;
     const {spin,projection,size,baseY}=framing(mesh,yaw,pitch,w,h);
@@ -12526,21 +13422,7 @@ const visit=(()=>{
  }
 // Only variant IDs, counts and dated purchases are persisted. Descriptions,
 // colors and models are derived afresh in every city, including on restore.
-function furanoProduct(id){
- if(typeof id!=='string')return null;
- const [type,x,y]=id.split('.');
- const row=furanoCatalog.find(r=>r[0]===type);
- if(!row)return null;
- const [,,,,shop,,,,jp,title,price,base,trim,story]=row;
- const custom=type==='workshop'||type==='leather',wearable=custom||type==='silver';
- const colors=[base,trim,'#25615c','#3a5879','#c75a4c','#ffedd1'];
- if(custom){
-  if(x===undefined&&y===undefined)return furanoProduct(type+'.0.1');
-  if(id!==[type,x,y].join('.')||!/^\d$/.test(x)||!/^\d$/.test(y)||x===y||!colors[x]||!colors[y])return null
- }else if(id!==type)return null;
- return {kind:'furano',id,type,shop,jp,title,price,story,custom,wearable,colors,
-  color:custom?colors[x]:base,accent:custom?colors[y]:trim}
-}
+function furanoProduct(id){return describeKeepsake(id)}
 function restoreFuranoBag(prev){
  const f=state.furano;
  for(const [id,item] of Object.entries(prev.items||{})){
@@ -12555,6 +13437,7 @@ function restoreFuranoBag(prev){
 function logFurano(note,at){chronicle(note,'富良野 · '+(at||status.textContent))}
 function furanoWear(){return state.furano.wear?furanoProduct(state.furano.wear):null}
 function furanoIcon(p){
+ if(p.made||p.custom)return handmadeIcon(p);
  if(p.type==='cafe'||p.type==='wood')return icon('cup',p.color,p.accent);
  const path=p.type==='silver'?'M20 5v32M6 13l28 16M6 29l28-16M16 8l4 4 4-4M16 34l4-4 4 4M7 18l6-1-1-6M28 31l-1-6 6-1M7 24l6 1-1 6M28 11l-1 6 6 1':'';
  const art=path?'<path d="'+path+'" stroke="'+p.accent+'" stroke-width="2.5" fill="none"/><circle cx="20" cy="21" r="5" fill="'+p.color+'"/>':
@@ -12566,7 +13449,7 @@ function furanoCards(){
  return Object.keys(bag.items).reverse().map(id=>{
   const p=furanoProduct(id),o=bag.items[id];
   const status=id===bag.wear?'已佩戴':o.tasted>=o.count?'已品尝':'× '+o.count;
-  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,'富良野 · '+p.jp)+'</span><small>'+status+'</small></button>'
+  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,(p.made?'我的手作':'富良野')+' · '+p.jp)+'</span><small>'+status+'</small></button>'
  }).join('')
 }
 function furanoScene(p,content,previous,scope=false){
@@ -12583,17 +13466,16 @@ function sellFurano(h){
 }
 function furanoCounter(p){
  const boot=p.type==='leather',drink=p.type==='cafe',scope=p.type==='scope';
- const words=boot?'挑一块皮革，再选一根鞋带。换个颜色，就能看见配好的小靴子。':
-  p.custom?'选两种颜色，让线绳轮流压过彼此，最后把绳结收紧。':
-  drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
- const action=p.custom?(boot?'穿好鞋带':'编好绳结'):drink?'点一杯':'结账';
+ const recipe=craftRecipes[p.type];
+ const words=recipe?recipe.hint:drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
+ const action=recipe?'动手'+recipe.name:drink?'点一杯':'结账';
  const colors=['原色','蜜糖','松绿','靛蓝','珊瑚','象牙'];
  const swatches=p.custom?'<div class="f-swatches">'+(boot?['皮革','鞋带']:['主线','配线']).map((label,k)=>
   '<div><span>'+label+'</span>'+p.colors.map((color,i)=>'<button type="button" data-thread="'+k+'" data-tone="'+i+'" style="--tone:'+color+'" aria-pressed="'+(color===(k?p.accent:p.color))+'" aria-label="'+label+' · '+colors[i]+'"></button>').join('')+'</div>').join('')+'</div>':'';
  const info='<div class="v-overline" lang="ja">いらっしゃいませ　·　店員</div><h3 lang="ja">'+p.jp+'</h3><p>'+words+'</p>';
- const tools=scope?button('look','试试万花筒','v-soft'):'';
+ const tools=recipe&&!p.custom?button('ready','买成品','v-soft'):scope?button('look','试试万花筒','v-soft'):'';
  const view=button('owned',drink?'看看已点的牛奶':'看背包里的同款','v-plain');
- const c=furanoScene(p,info+swatches+'<div class="v-do">'+tools+stampBtn('pay',action+' · '+cash(p.price))+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
+ const c=furanoScene(p,info+swatches+'<div class="v-do">'+stampBtn('pay',action+' · '+cash(p.price))+tools+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
  const owned=$('#v-owned');owned.hidden=!state.furano.items[p.id];
  let chosen=p;
  for(const slot of body.querySelectorAll('[data-thread]'))slot.onclick=()=>{
@@ -12612,33 +13494,17 @@ function furanoCounter(p){
  const refresh=()=>pay.textContent=journey.balance()<p.price?'免费补至 ¥30,000':action+' · '+cash(p.price);
  money.onclick=()=>{refill();refresh()};refresh();
  const tok=version;
+ click('ready',()=>{if(tok===version)buyFurano(chosen)});
  click('pay',()=>{
   if(tok!==version)return;
   state.balance=journey.balance();
   if(state.balance<p.price){refill();refresh();return}
-  if(chosen.custom){furanoCraft(chosen);return}
+  if(recipe){furanoCraft(chosen);return}
   buyFurano(chosen)
  })
 }
 function furanoCraft(p){
- const boot=p.type==='leather';
- const steps=boot?['交叉穿过鞋孔','拉紧鞋带','系好蝴蝶结']:['交叠主线','绕过配线','收紧绳结'];
- furanoScene(p,'<div class="v-overline">手仕事　·　'+p.jp+'</div><h3>一起动手做</h3><div class="f-loom" aria-hidden="true">'+
-  steps.map((s,i)=>'<i style="--thread:'+p.color+';--other:'+p.accent+'"></i>').join('')+
-  '</div><p aria-live="polite" id="v-step"></p>'+stampBtn('craft',steps[0])+'<small>完成后付款 · '+cash(p.price)+'</small>',()=>furanoCounter(p));
- const tok=version,btn=$('#v-craft'),label=$('#v-step'),links=body.querySelectorAll('.f-loom i');
- let done=0;
- function next(){
-  const ready=done===steps.length;
-  label.textContent=ready?'做好了，转过来看看另一面吧。':'第 '+(done+1)+' 步　/　'+steps.length;
-  btn.textContent=ready?'结账 · '+cash(p.price):steps[done]
- }
- next();
- btn.onclick=()=>{
-  if(tok!==version)return;
-  if(done===steps.length){buyFurano(p);return}
-  links[done++].classList.add('f-done');fx('paper');next()
- }
+ openCraftBench(p,{page,body,version:()=>version,back:()=>furanoCounter(p),fx,checkout:buyFurano,cash,view:keepsakeView,stampBtn})
 }
 function buyFurano(p){
  state.balance=journey.balance();
@@ -12655,10 +13521,12 @@ function inspectFurano(id,fresh=false){
  const seat=drink&&inFurano&&inside?.type==='cafe';
  const use=p.wearable?stampBtn('use',on?'取下收好':p.type==='silver'?'戴上银坠':'系在背包上'):'';
  const extra=drink?(tasted?'<small>已品尝</small>':button('taste','喝一口'))+(seat?stampBtn('sit','去窗边坐坐'):''):p.type==='scope'?stampBtn('look','转动万花筒'):'';
- const badge=fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count;
- const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
+ const badge=(p.made?'我的手作 · ':'')+(fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count);
+ const again=p.made&&inFurano&&inside?.type===p.type?button('again','再做一件','v-soft'):'';
+ const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(p.made?craftRecipes[p.type].finish:fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
  const list=()=>pack('items');
- furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+again+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ click('again',()=>furanoCounter(furanoProduct(p.type)));
  click('mybag',list);click('finish',shut);
  click('look',()=>furanoScope(()=>inspectFurano(id)));
  click('sit',()=>{shut();sitFurano()});
@@ -12734,7 +13602,7 @@ function travelReceipts(){
  for(const o of tokyoBag.orders||[])add(o,icon('cup','#54798c','#e3be8a'),o.title,'東京 · '+o.at);
  for(const o of state.furano.orders){
   const p=furanoProduct(o.id);
-  add(o,furanoIcon(p),p.title,'富良野 · '+p.shop)
+  add(o,furanoIcon(p),(p.made?'手作 · ':'')+p.title,'富良野 · '+p.shop)
  }
  for(const o of state.orders){
   const p=product(o.id),s=stop(o.id)||stops.find(a=>a.kind===p.kind);
@@ -12964,7 +13832,7 @@ function travelReceipts(){
  }
  function journal(){
    const log=[...(tokyoBag.log||[]),...Object.values(state.trail),...state.notes,...state.actions.map(o=>({at:stop(o.id).jp,t:o.t,note:o.id==='water'?'用长柄勺接了一勺音羽泉水。':'在本堂投币，合掌祈愿。'})),
-    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:(p.custom?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
+    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:((p.custom||p.made)?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
     ...state.orders.filter(o=>product(o.id)).map(o=>{const p=product(o.id);return {at:stops.find(s=>s.kind===p.kind).jp,t:o.t,note:(p.kind==='charm'?'请了一枚御守 · ':'带回了')+p.zh+'。'}}),
     ...state.lots.map(l=>({at:'本堂',t:l.t,note:'展开了第'+digits(l.n)+'番签纸。'}))].sort((a,b)=>b.t-a.t);
    let last='';
@@ -13809,10 +14677,17 @@ function avatar(a,phase,walk){
         const t=j*PI/3;
         rod(at(0,.661,.183),at(.066*sin(t),.661+.066*cos(t),.183),.009,'#f4fcff',5)
       }
+      if(o.gem)ell(0,.661+bounce,.196,.024,.024,.016,o.gem,7,5)
     }else if(o.type==='leather'){
       stroke([at(-.106,.718,-.323),at(-.158,.66,-.355),at(-.147,.596,-.355)],.008,o.accent);
       box(-.147,.556+bounce,-.355,.078,.094,.056,o.color);box(-.169,.506+bounce,-.355,.119,.053,.06,o.color);
       box(-.169,.479+bounce,-.355,.132,.017,.067,o.accent)
+    }else if(o.type==='slow'){
+      const colors=o.beads||[o.color,o.accent,'#5099a8','#dfae55','#d86b52','#fff4d8'];
+      for(let i=0;i<(o.beads?16:20);i++){
+       const t=i*PI/(o.beads?8:10);
+       ell(-.123-.072*sin(t),.593+bounce+.077*cos(t),-.361,.015,.015,.015,colors[i%colors.length],7,4)
+      }
     }else if(o.type==='workshop'){
       for(let j=0;j<18;j++){
         let point=i=>at(-.123+.066*sin(i*PI/9),.593+.074*cos(i*PI/9),-.356);
@@ -21908,16 +22783,36 @@ const keepsakeView=(()=>{
      height=.356;foot=.869;tilt=.895;angle=.19;
      if(p.type==='slow'){
       ring(.168,.868,.028);
-      for(let i=0;i<20;i++){
+      if(p.beads){
+       angle=0;tilt=1.19;
+       p.beads.forEach((color,i)=>{
+        if(!color)return;
+        const t=i*tau/16;
+        bead(-.868*sin(t),.166,-.868*cos(t),.163,color,1)
+       })
+      }else for(let i=0;i<20;i++){
        const t=i*tau/20;
        bead(.868*sin(t),.166,.868*cos(t),i%2?.108:.156,[a,b,'#5099a8',gold,'#d86b52',cream][i%6],i%6===3?2:1)
       }
      }else{
-      for(let s of pair)tube(416,t=>{
-       const R=.831+s*.039*cos(23*t*tau);
-       return [R*sin(t*tau),.118+s*.039*sin(23*t*tau),R*cos(t*tau)]
+      const end=p.progress??1;
+      if(end<1)ring(.118,.831,.011,'#bfab87',8);
+      if(end>0&&(p.made||p.study)){
+       // A three-strand braid traverses a figure eight in cross section.
+       // Independent phases let the outer strands pass over the centre.
+       for(let j=0;j<3;j++)tube(Math.ceil(440*end),t=>{
+        const phi=t*end*tau,q=phi*13+j*tau/3,R=.831+.078*sin(q);
+        return [R*sin(phi),.118+.036*sin(2*q),R*cos(phi)]
+       },.036,j===0?b:a,8)
+      }else if(end>0)for(let s of pair)tube(Math.ceil(416*end),t=>{
+       const phi=t*end*tau,R=.831+s*.039*cos(23*phi);
+       return [R*sin(phi),.118+s*.039*sin(23*phi),R*cos(phi)]
       },.042,s===1?a:b,8);
-      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.095*cos(t*tau)],.026,j%2?a:b,8);
+      if(end<1){
+       bead(.831*sin(tau*end),.118,.831*cos(tau*end),.074,gold,2);
+       break
+      }
+      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.123*cos(t*tau)],.026,j%2?a:b,8);
       for(let s of pair){
        tube(20,t=>[s*(.032+.294*t),.102+.067*sin(PI*t),.844+.436*t],.035,s===1?b:a,8);
        bead(.326*s,.102,1.28,.078,gold,2)
@@ -21931,6 +22826,14 @@ const keepsakeView=(()=>{
       const t=tau*j/6,at=(d,x=0)=>[d*sin(t)+x*cos(t),.904+d*cos(t)-x*sin(t),0];
       stroke(at(.081),at(.802),.038,steel,2);
       for(const s of pair){
+       if(p.branches){
+        p.branches.forEach((n,k)=>{
+         if(!n)return;
+         const d=.23+.19*k,l=.05+n*.05,q=at(d+l*.85,s*l);
+         stroke(at(d),q,.028,steel,2);bead(...q,.029,steel,2)
+        });
+        continue
+       }
        for(const d of [.372,.57]){
         stroke(at(d),at(d+.154,s*.172),.031,steel,2);
         bead(...at(d+.154,s*.172),.042,steel,2)
@@ -21939,12 +22842,12 @@ const keepsakeView=(()=>{
       }
       bead(...at(.809),.06,steel,2)
      }
-     eyelet(0,.904,0,.17,.038,steel);bead(0,.904,.037,.148,a);
+     eyelet(0,.904,0,.17,.038,steel);if(!p.branches||p.gem)bead(0,.904,.037,.148,p.gem||a);
      eyelet(0,1.848,0,.106,.026,steel);
      for(let s of pair)tube(38,t=>[s*.424*t,1.928+.33*t,.072-.151*t],.021,steel,2);break
     }
     case 'leather':{
-     height=1.825;angle=-.882;tilt=.37;
+     height=1.825;angle=p.study?-.19:-.7;tilt=p.study?.19:.37;
      oval(0,.142,.073,.491,.144,.932,dark);
      oval(0,.366,.303,.476,.319,.661,a,8);
      const collar=(u,v)=>[.428*sin(tau*u),.17+1.422*v,-.363+.479*cos(tau*u)];
@@ -21952,10 +22855,21 @@ const keepsakeView=(()=>{
      oval(0,1.577,-.363,.393,.08,.467,dark);
      tube(72,t=>collar(t,1),.081,b,8);
      tube(72,t=>[.47*cos(t*tau),.216,.071+.897*sin(t*tau)],.018,honey,8);
+     const done=Math.round((p.progress??1)*8);
+     stroke([-.164,.692,.14],[.164,.692,.14],.024,b,8);
      for(let j=0;j<5;j++)for(const s of pair){
       const y=.692+.153*j;
-      bead(.164*s,y,.086,.057,gold,2);
-      stroke([.164*s,y,.12],[-.164*s,y+.148,.12],.025,b,8)
+      eyelet(.164*s,y,.095,.043,.016);
+      if(2*j+(s>0?1:0)<done)
+       tube(14,t=>[.164*s*(1-2*t),y+.153*t,.103+(.06+s*.028)*sin(PI*t)],.024,b,8)
+     }
+     if(done===8){
+      for(const s of pair){
+       stroke([.164*s,1.304,.105],[0,1.365,.153],.023,b,8);
+       tube(22,t=>[s*.262*sin(PI*t),1.365+.064*sin(t*tau)+.021*sin(PI*t),.169+.028*sin(PI*t)],.021,b,8);
+       tube(14,t=>[s*(.19*t+.033*sin(t*PI)),1.37-.257*t,.17+.053*sin(t*PI*.5)],.021,b,8)
+      }
+      bead(0,1.365,.168,.051,b,8)
      }
      eyelet(0,1.646,-.83,.146,.029);break
     }
@@ -21990,6 +22904,16 @@ const keepsakeView=(()=>{
     }
     case 'wood':{
      height=.914;tilt=.653;foot=.52;
+     if(p.profile){
+      const wall=p.profile.map((r,j)=>[.105+.108*j,.44+.065*r]),R=wall[7][1];
+      const inside=wall.slice(1).reverse().map(([y,r])=>[y,r-.083]);
+      const tone=p.rough?['#b68b62','#b78051','#ab7040'][Math.round(3*p.progress)]||a:a;
+      tilt=p.study?.265:.56;
+      wheel([[.005,.001],[.005,.398],[.093,.398],...wall,[.884,R-.014],[.888,R-.068],...inside,[.196,.285],[.196,.001]],tone,7);
+      ring(.884,R-.041,.029,b,7);
+      if(!p.rough)ring(.099,.4,.014,honey,7);
+      break
+     }
      wheel([[.005,.001],[.005,.408],[.097,.431],[.161,.537],[.234,.695],[.361,.836],[.592,.952],[.861,1.023],[.897,1.018],[.897,.955],[.617,.886],[.398,.739],[.286,.558],[.22,.32],[.218,.001]],a,7);
      ring(.881,.987,.034,b,7);ring(.758,.998,.014,gold,2);
      for(let j=0;j<10;j++){
@@ -22245,13 +23169,16 @@ const keepsakeView=(()=>{
  }
  function stop(){
    if(!session)return;
-   session.dispose();session=null
+   session.dispose();session=null;label=null
  }
+ let label;
  function show(canvas,product){
-   stop();
+   const old=label;stop();
    const ctx=canvas.getContext('2d');
    if(!ctx)return;
-   const mesh=sculpt(product),tile=paint(product);
+   const mesh=sculpt(product);
+   const tile=product.study&&old?.canvas===canvas?old.tile:paint(product);
+   label=product.study?{canvas,tile}:null;
    let target;
    try{
     if(!gpu||gpu.g.isContextLost())gpu=makeGPU();
@@ -22262,7 +23189,7 @@ const keepsakeView=(()=>{
    }catch{target=null}
    let w=0,h=0,yaw=mesh.angle-.23,pitch=mesh.tilt,raf=0,spin=true,drag=null,born=performance.now(),previous=-100;
    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-   if(reduced){spin=false;yaw=mesh.angle}
+   if(reduced||product.study){spin=false;yaw=mesh.angle}
    function draw(){
     if(!w||!h)return;
     const {spin,projection,size,baseY}=framing(mesh,yaw,pitch,w,h);
@@ -22498,21 +23425,7 @@ const travelPack=(()=>{
  }
 // Only variant IDs, counts and dated purchases are persisted. Descriptions,
 // colors and models are derived afresh in every city, including on restore.
-function furanoProduct(id){
- if(typeof id!=='string')return null;
- const [type,x,y]=id.split('.');
- const row=furanoCatalog.find(r=>r[0]===type);
- if(!row)return null;
- const [,,,,shop,,,,jp,title,price,base,trim,story]=row;
- const custom=type==='workshop'||type==='leather',wearable=custom||type==='silver';
- const colors=[base,trim,'#25615c','#3a5879','#c75a4c','#ffedd1'];
- if(custom){
-  if(x===undefined&&y===undefined)return furanoProduct(type+'.0.1');
-  if(id!==[type,x,y].join('.')||!/^\d$/.test(x)||!/^\d$/.test(y)||x===y||!colors[x]||!colors[y])return null
- }else if(id!==type)return null;
- return {kind:'furano',id,type,shop,jp,title,price,story,custom,wearable,colors,
-  color:custom?colors[x]:base,accent:custom?colors[y]:trim}
-}
+function furanoProduct(id){return describeKeepsake(id)}
 function restoreFuranoBag(prev){
  const f=state.furano;
  for(const [id,item] of Object.entries(prev.items||{})){
@@ -22527,6 +23440,7 @@ function restoreFuranoBag(prev){
 function logFurano(note,at){chronicle(note,'富良野 · '+(at||status.textContent))}
 function furanoWear(){return state.furano.wear?furanoProduct(state.furano.wear):null}
 function furanoIcon(p){
+ if(p.made||p.custom)return handmadeIcon(p);
  if(p.type==='cafe'||p.type==='wood')return icon('cup',p.color,p.accent);
  const path=p.type==='silver'?'M20 5v32M6 13l28 16M6 29l28-16M16 8l4 4 4-4M16 34l4-4 4 4M7 18l6-1-1-6M28 31l-1-6 6-1M7 24l6 1-1 6M28 11l-1 6 6 1':'';
  const art=path?'<path d="'+path+'" stroke="'+p.accent+'" stroke-width="2.5" fill="none"/><circle cx="20" cy="21" r="5" fill="'+p.color+'"/>':
@@ -22538,7 +23452,7 @@ function furanoCards(){
  return Object.keys(bag.items).reverse().map(id=>{
   const p=furanoProduct(id),o=bag.items[id];
   const status=id===bag.wear?'已佩戴':o.tasted>=o.count?'已品尝':'× '+o.count;
-  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,'富良野 · '+p.jp)+'</span><small>'+status+'</small></button>'
+  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,(p.made?'我的手作':'富良野')+' · '+p.jp)+'</span><small>'+status+'</small></button>'
  }).join('')
 }
 function furanoScene(p,content,previous,scope=false){
@@ -22555,17 +23469,16 @@ function sellFurano(h){
 }
 function furanoCounter(p){
  const boot=p.type==='leather',drink=p.type==='cafe',scope=p.type==='scope';
- const words=boot?'挑一块皮革，再选一根鞋带。换个颜色，就能看见配好的小靴子。':
-  p.custom?'选两种颜色，让线绳轮流压过彼此，最后把绳结收紧。':
-  drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
- const action=p.custom?(boot?'穿好鞋带':'编好绳结'):drink?'点一杯':'结账';
+ const recipe=craftRecipes[p.type];
+ const words=recipe?recipe.hint:drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
+ const action=recipe?'动手'+recipe.name:drink?'点一杯':'结账';
  const colors=['原色','蜜糖','松绿','靛蓝','珊瑚','象牙'];
  const swatches=p.custom?'<div class="f-swatches">'+(boot?['皮革','鞋带']:['主线','配线']).map((label,k)=>
   '<div><span>'+label+'</span>'+p.colors.map((color,i)=>'<button type="button" data-thread="'+k+'" data-tone="'+i+'" style="--tone:'+color+'" aria-pressed="'+(color===(k?p.accent:p.color))+'" aria-label="'+label+' · '+colors[i]+'"></button>').join('')+'</div>').join('')+'</div>':'';
  const info='<div class="v-overline" lang="ja">いらっしゃいませ　·　店員</div><h3 lang="ja">'+p.jp+'</h3><p>'+words+'</p>';
- const tools=scope?button('look','试试万花筒','v-soft'):'';
+ const tools=recipe&&!p.custom?button('ready','买成品','v-soft'):scope?button('look','试试万花筒','v-soft'):'';
  const view=button('owned',drink?'看看已点的牛奶':'看背包里的同款','v-plain');
- const c=furanoScene(p,info+swatches+'<div class="v-do">'+tools+stampBtn('pay',action+' · '+cash(p.price))+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
+ const c=furanoScene(p,info+swatches+'<div class="v-do">'+stampBtn('pay',action+' · '+cash(p.price))+tools+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
  const owned=$('#v-owned');owned.hidden=!state.furano.items[p.id];
  let chosen=p;
  for(const slot of body.querySelectorAll('[data-thread]'))slot.onclick=()=>{
@@ -22584,33 +23497,17 @@ function furanoCounter(p){
  const refresh=()=>pay.textContent=journey.balance()<p.price?'免费补至 ¥30,000':action+' · '+cash(p.price);
  money.onclick=()=>{refill();refresh()};refresh();
  const tok=version;
+ click('ready',()=>{if(tok===version)buyFurano(chosen)});
  click('pay',()=>{
   if(tok!==version)return;
   state.balance=journey.balance();
   if(state.balance<p.price){refill();refresh();return}
-  if(chosen.custom){furanoCraft(chosen);return}
+  if(recipe){furanoCraft(chosen);return}
   buyFurano(chosen)
  })
 }
 function furanoCraft(p){
- const boot=p.type==='leather';
- const steps=boot?['交叉穿过鞋孔','拉紧鞋带','系好蝴蝶结']:['交叠主线','绕过配线','收紧绳结'];
- furanoScene(p,'<div class="v-overline">手仕事　·　'+p.jp+'</div><h3>一起动手做</h3><div class="f-loom" aria-hidden="true">'+
-  steps.map((s,i)=>'<i style="--thread:'+p.color+';--other:'+p.accent+'"></i>').join('')+
-  '</div><p aria-live="polite" id="v-step"></p>'+stampBtn('craft',steps[0])+'<small>完成后付款 · '+cash(p.price)+'</small>',()=>furanoCounter(p));
- const tok=version,btn=$('#v-craft'),label=$('#v-step'),links=body.querySelectorAll('.f-loom i');
- let done=0;
- function next(){
-  const ready=done===steps.length;
-  label.textContent=ready?'做好了，转过来看看另一面吧。':'第 '+(done+1)+' 步　/　'+steps.length;
-  btn.textContent=ready?'结账 · '+cash(p.price):steps[done]
- }
- next();
- btn.onclick=()=>{
-  if(tok!==version)return;
-  if(done===steps.length){buyFurano(p);return}
-  links[done++].classList.add('f-done');fx('paper');next()
- }
+ openCraftBench(p,{page,body,version:()=>version,back:()=>furanoCounter(p),fx,checkout:buyFurano,cash,view:keepsakeView,stampBtn})
 }
 function buyFurano(p){
  state.balance=journey.balance();
@@ -22627,10 +23524,12 @@ function inspectFurano(id,fresh=false){
  const seat=drink&&inFurano&&inside?.type==='cafe';
  const use=p.wearable?stampBtn('use',on?'取下收好':p.type==='silver'?'戴上银坠':'系在背包上'):'';
  const extra=drink?(tasted?'<small>已品尝</small>':button('taste','喝一口'))+(seat?stampBtn('sit','去窗边坐坐'):''):p.type==='scope'?stampBtn('look','转动万花筒'):'';
- const badge=fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count;
- const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
+ const badge=(p.made?'我的手作 · ':'')+(fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count);
+ const again=p.made&&inFurano&&inside?.type===p.type?button('again','再做一件','v-soft'):'';
+ const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(p.made?craftRecipes[p.type].finish:fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
  const list=()=>pack('items');
- furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+again+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ click('again',()=>furanoCounter(furanoProduct(p.type)));
  click('mybag',list);click('finish',shut);
  click('look',()=>furanoScope(()=>inspectFurano(id)));
  click('sit',()=>{shut();sitFurano()});
@@ -22706,7 +23605,7 @@ function travelReceipts(){
  for(const o of tokyoBag.orders||[])add(o,icon('cup','#54798c','#e3be8a'),o.title,'東京 · '+o.at);
  for(const o of state.furano.orders){
   const p=furanoProduct(o.id);
-  add(o,furanoIcon(p),p.title,'富良野 · '+p.shop)
+  add(o,furanoIcon(p),(p.made?'手作 · ':'')+p.title,'富良野 · '+p.shop)
  }
  for(const o of state.orders){
   const p=product(o.id),s=stop(o.id)||stops.find(a=>a.kind===p.kind);
@@ -22901,7 +23800,7 @@ function travelReceipts(){
  }
  function journal(){
    const log=[...(tokyoBag.log||[]),...Object.values(state.trail),...state.notes,...state.actions.map(o=>({at:stop(o.id).jp,t:o.t,note:o.id==='water'?'用长柄勺接了一勺音羽泉水。':'在本堂投币，合掌祈愿。'})),
-    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:(p.custom?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
+    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:((p.custom||p.made)?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
     ...state.orders.filter(o=>product(o.id)).map(o=>{const p=product(o.id);return {at:stops.find(s=>s.kind===p.kind).jp,t:o.t,note:(p.kind==='charm'?'请了一枚御守 · ':'带回了')+p.zh+'。'}}),
     ...state.lots.map(l=>({at:'本堂',t:l.t,note:'展开了第'+digits(l.n)+'番签纸。'}))].sort((a,b)=>b.t-a.t);
    let last='';
@@ -23534,10 +24433,17 @@ function avatar(a,phase,walk){
         const t=j*PI/3;
         rod(at(0,.661,.183),at(.066*sin(t),.661+.066*cos(t),.183),.009,'#f4fcff',5)
       }
+      if(o.gem)ell(0,.661+bounce,.196,.024,.024,.016,o.gem,7,5)
     }else if(o.type==='leather'){
       stroke([at(-.106,.718,-.323),at(-.158,.66,-.355),at(-.147,.596,-.355)],.008,o.accent);
       box(-.147,.556+bounce,-.355,.078,.094,.056,o.color);box(-.169,.506+bounce,-.355,.119,.053,.06,o.color);
       box(-.169,.479+bounce,-.355,.132,.017,.067,o.accent)
+    }else if(o.type==='slow'){
+      const colors=o.beads||[o.color,o.accent,'#5099a8','#dfae55','#d86b52','#fff4d8'];
+      for(let i=0;i<(o.beads?16:20);i++){
+       const t=i*PI/(o.beads?8:10);
+       ell(-.123-.072*sin(t),.593+bounce+.077*cos(t),-.361,.015,.015,.015,colors[i%colors.length],7,4)
+      }
     }else if(o.type==='workshop'){
       for(let j=0;j<18;j++){
         let point=i=>at(-.123+.066*sin(i*PI/9),.593+.074*cos(i*PI/9),-.356);
@@ -23756,7 +24662,16 @@ function trail(x,z){
 function closest(x,z){let h,dd=Infinity;for(let s of spots){let d=(x-s.x)**2+(z-s.z)**2;if(d<dd){h=s;dd=d}}return h}
 function nearest(){return inside|| (soaking||atBath()?spot('onsen'):closest(eye[0],eye[2]))}
 function atBath(){return eye[2]<bath[1]+12&&abs(eye[0]-bath[0])<5}
+// Inset the shoreline for shoulder clearance and cut across the bamboo
+// spout. This keeps the pool convex, so a straight walk to any tap is safe.
+function bathPoint(x,z){
+ let u=x-bath[0],v=z-bath[1],k=max(1,hypot(u/4.18,v/2.90));
+ u/=k;v/=k;
+ const a=.42,b=sqrt(1-a*a),over=max(0,-a*u-b*v-2.49);
+ return [bath[0]+u+a*over,bath[1]+v+b*over]
+}
 function surface(x=eye[0],z=eye[2]){
+ if(soaking)return 'water';
  if(inside||atBath())return 'timber';
  if(hypot(x+41,z-2)<3.65)return 'stone';
  let t=trail(x,z);
@@ -23765,6 +24680,7 @@ function surface(x=eye[0],z=eye[2]){
  return climate.season==='winter'?'snow':'stone'
 }
 function passable(x,z){
+ if(soaking){const [u,v]=bathPoint(x,z);return hypot(x-u,z-v)<.00001}
  if(inside){let [a,b]=local(inside,x,z);return abs(a)<1.8&&b>-.42&&b<2.16}
  if(abs(x-bath[0])<=((z-bath[1]<9.12)?2.74:1.85)&&z-bath[1]>=5.05&&z-bath[1]<=12.4)return true;
  if(z-bath[1]<10)return false;
@@ -24853,8 +25769,8 @@ function characters(visible,cam,showTraveller){
      }
      gl.bindBuffer(gl.ARRAY_BUFFER,player.buf);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);player.count=arr.length/9
    }
-   let y=soaking?-.644+.018*sin(clock*2.17):seated?.049:inside?.013:surface()==='snow'?-.104:atBath()?.014:.022;
-   instance(player,eye[0],y,eye[2],facing);
+   let y=soaking?-.644+.226*walking+.018*sin(clock*2.17):seated?.049:inside?.013:surface()==='snow'?-.104:atBath()?.014:.022;
+   instance(player,eye[0],y,eye[2],soaking&&photoPose?-yaw:facing);
    if(!soaking&&!seated)instance(shadeMesh,eye[0],y+.017,eye[2],facing);
  }
  if(climate.season==='winter')for(let [x,z,a,t] of footprints)if(clock-t<38)instance(stepMesh,x,-.109,z,a)
@@ -24894,7 +25810,7 @@ void main(){
 const fsForest=`
 uniform vec3 cam,fog;
 uniform float day,season,tick,haze,immersed;
-uniform vec3 drop;
+uniform vec3 drop,bather,wake[3];
 uniform highp sampler2D signs;
 in vec3 P,C;
 in vec2 uv;
@@ -24927,8 +25843,16 @@ void main(){
    vec2 t=P.xz-vec2(-24.,-38.);
    float reflection=exp(-abs(t.x+3.6+.5*sin(r*10.))*1.8)+exp(-abs(t.x-3.1+.31*sin(r*9.))*2.);
    c+=ember*(.72*warm+reflection*(a*a+.11))*(1.-day*.6);
-   float wave=length(t-vec2(0.,1.6))+.026*(a-.5);
-   c+=vec3(.42,.79,.82)*immersed*(.46+.47*cos(wave*39.-tick*3.7))*exp(-3.2*abs(wave-.36));
+   if(immersed>.5){
+    float wave=length(P.xz-bather.xy)+.026*(a-.5);
+    float foam=(.46+.47*cos(wave*39.-tick*3.7-bather.z))*exp(-3.2*abs(wave-.36));
+    for(int j=0;j<3;j++){
+     float elapsed=tick-wake[j].z;
+     float ring=length(P.xz-wake[j].xy)-.14-elapsed*.84+.052*(n-.5);
+     foam+=.55*(1.-smoothstep(.0,1.7,elapsed))*(1.-smoothstep(.0,.24,abs(ring)))*(.56+.44*cos(ring*44.));
+    }
+    c+=vec3(.42,.79,.82)*foam;
+   }
    float age=clamp(tick-drop.z,0.,3.);
    float crest=length(P.xz-drop.xy)-age*1.33;
    c+=vec3(.47,.81,.91)*(1.-smoothstep(0.,.38,abs(crest)))*(.5+.5*cos(crest*40.))*(1.-age/3.);
@@ -25015,7 +25939,7 @@ function drawVapor(day){
    puff(bath[0]+r*4.87*cos(a)+.38*sin(a+t*2),.17+t*1.77,bath[1]+r*3.41*sin(a)-.56*t,.54+t*1.41,(.052+.028*r)*sin(t*PI))
   }
   if(soaking)for(let j=0;j<12;j++){let a=TAU*j/12+.11*clock;
-    puff(bath[0]+.88*cos(a),.147+.09*sin(j+clock),bath[1]+1.6+.71*sin(a),.29,.058)}
+    puff(eye[0]+.88*cos(a),.147+.09*sin(j+clock),eye[2]+.71*sin(a),.29,.058)}
  }
  if(!inside){
   for(let h of shops)if(h.flue&&hypot(h.cx-eye[0],h.cz-eye[2])<36){
@@ -25043,6 +25967,30 @@ function drawVapor(day){
  }
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(true)
 }
+// Clearance for the stone lanterns, bamboo spout and tall rocks in buildBath.
+const bathObstacles=[
+ [-4.38,-2.77,.86,2.32],[3.35,-3.64,.86,2.17],[5.43,1.95,.7,1.94],
+ [-5.81,-3.22,1.58,2.13],[-3.7,-4.36,1.08,1.59],[5.21,-2.45,1.44,1.57],
+ [-2.22,-3.18,.73,1.34],[-4.06,3.23,.66,1.62],[3.95,3.52,.66,1.62],
+ [-5.34,-1.66,.65,1.64],[4.27,-3.26,.66,1.79]
+];
+function bathCamera(origin,cam){
+ const u=origin[0]-bath[0],v=origin[2]-bath[1],arm=sub(cam,origin);
+ // Shorten the boom near the screens and the branches of the overhanging pine.
+ const back=3.08+1.33*clamp(u+arm[0]+.21,0,1);
+ const k=min(1,(6.82-Math.sign(arm[0])*u)/(abs(arm[0])||.001),
+  arm[2]<0?(v+back)/-arm[2]:(5.46-v)/(arm[2]||.001));
+ cam=add(origin,mul(arm,k));
+ const dx=cam[0]-origin[0],dz=cam[2]-origin[2],d=dx*dx+dz*dz;
+ const edge=clamp((hypot((u+dx)/5.68,(v+dz)/4.24)-.65)/.34,0,1);
+ cam[1]=max(cam[1],.31+1.23*edge*edge*(3-2*edge),origin[1]-1+2.85*(1-k));
+ for(const [x,z,r,h] of bathObstacles){
+   const t=clamp(((x-u)*dx+(z-v)*dz-r*.49*sqrt(d))/(d||1),.4,1);
+   const fade=clamp((r+.86-hypot(u+t*dx-x,v+t*dz-z))/.86,0,1);
+   cam[1]=max(cam[1],origin[1]+((h+.24)*fade*fade*(3-2*fade)-origin[1])/t)
+ }
+ return cam
+}
 function draw(){
  let [front,right,up]=axes(),asp=canvas.width/canvas.height,fy=1/Math.tan(fov*PI/360)*min(1,Math.pow(asp,.65));
  let cam=eye.slice(),showTraveller=true;
@@ -25051,7 +25999,7 @@ function draw(){
  if(inside&&third)fy*=.84;
  if(third){
   let dist=soaking?3.03:inside?1.94:clamp(3.09*fy,3.14,5.6);
-  let origin=[eye[0],soaking?.83:inside?1.80:1.87,eye[2]];
+  let origin=[eye[0],soaking?eye[1]+.17:inside?1.80:1.87,eye[2]];
   if(inside){
     const shift=seated?-1.93:asp<.9?.77:1.11;
     const offset=add(origin,mul(right,shift));
@@ -25065,13 +26013,17 @@ function draw(){
     }else if(!soaking&&!transition&&shops.some(h=>{let [a,b]=local(h,x,z);return abs(a)<3.24&&abs(b)<3.03})){dist=d-.08;break}
   }
   cam=add(origin,mul(front,-dist));
-  if(inside){
+  if(soaking){
+    cam=bathCamera(origin,cam);
+    fy*=min(1,hypot(...sub(origin,cam))/2.42);
+    front=norm(sub(origin,cam));right=norm(cross(front,[0,1,0]));up=cross(right,front)
+  }else if(inside){
     if(dist<.74)showTraveller=false;
     const target=add(eye,mul(front,seated?.56:1.68));
     target[1]-=seated?.51:.168;
     front=norm(sub(target,cam));right=norm(cross(front,[0,1,0]));up=cross(right,front)
   }
-  cam[1]=clamp(cam[1],soaking?.31:.38,inside?2.32:atBath()?2.29:12)
+  if(!soaking)cam[1]=clamp(cam[1],.38,inside?2.32:atBath()?2.29:12)
  }
  if(transition){
    const t=clamp((clock-transition.t)/transition.duration,0,1);
@@ -25108,7 +26060,12 @@ function draw(){
  }
  const near=lights.map(l=>[l,(l[0]-eye[0])**2+(l[2]-eye[2])**2]).sort((a,b)=>a[1]-b[1]).slice(0,10).flatMap(a=>a[0]);
  gl.uniform4fv(gl.getUniformLocation(scene,'lamps[0]'),new Float32Array(near));
- set3(scene,'drop',waterTap);attrib(scene,'immersed',+soaking);attrib(scene,'tick',clock);attrib(scene,'season',season);attrib(scene,'haze',mist?.049:rain?.03:snow?.024:.014);
+ set3(scene,'drop',waterTap);attrib(scene,'immersed',+soaking);
+ if(soaking){
+   set3(scene,'bather',[eye[0],eye[2],walking]);
+   gl.uniform3fv(gl.getUniformLocation(scene,'wake[0]'),waterWake)
+ }
+ attrib(scene,'tick',clock);attrib(scene,'season',season);attrib(scene,'haze',mist?.049:rain?.03:snow?.024:.014);
  gl.bindTexture(gl.TEXTURE_2D,signTex);gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.useProgram(sky);set3(sky,'sun',sun);attrib(sky,'dusk',dusk);attrib(sky,'cloudTime',clock);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.useProgram(scene);
@@ -25126,6 +26083,9 @@ function draw(){
 }
 
 let waterTap=[0,0,-5];
+const waterWake=new Float32Array(9);
+function resetWaves(){waterWake.fill(-5);waterTap=[0,0,-5]}
+resetWaves();
 let route=[],goal=null,network,actAction,extraAction,lastRadar=-1;
 function setPoint(x,z,a,b=-.118){eye=[x,1.62,z];yaw=a;pitch=b;facing=PI-yaw;lastPose='';invalidate()}
 function aim(h){
@@ -25165,7 +26125,16 @@ function pathFind(x,z){
  let arr=[];for(let k=count-1;k!==count-2;k=prev[k])arr.unshift(ps[k]);return arr
 }
 function walkTo(x,z){
- if(soaking||seated||transition)return false;
+ if(seated||transition)return false;
+ if(soaking){
+   if(hypot((x-bath[0])/5.34,(z-bath[1])/3.95)>1){
+    announce('先出浴上岸，再沿步道散步');return false
+   }
+   stopWalk();const target=bathPoint(x,z);
+   if(hypot(eye[0]-target[0],eye[2]-target[1])>.035)route=[target];
+   if(clock-waterTap[2]>.25)fx('splash');
+   waterTap=[x,z,clock];invalidate();return true
+ }
  if(!passable(x,z)){
    let [h,d]=[null,5];
    for(let s of spots){let l=hypot(s.tx-x,s.tz-z);if(l<d){d=l;h=s}}
@@ -25189,9 +26158,7 @@ function walkThere(e){
  if(soaking){
   if(dir[1]<-.001){
     const k=(.11-cam[1])/dir[1],x=cam[0]+dir[0]*k,z=cam[2]+dir[2]*k;
-    if(((x-bath[0])/5.34)**2+((z-bath[1])/3.95)**2<1&&clock-waterTap[2]>.25){
-      waterTap=[x,z,clock];fx('splash');invalidate()
-    }
+    walkTo(x,z)
   }
   return
  }
@@ -25233,6 +26200,35 @@ function follow(dt){
  if(d<.065||k>=1){route.shift();if(!route.length&&goal){aim(goal);goal=null}}
  else if(step<.00001)stopWalk();return step
 }
+function moveBath(dt,x,z){
+ const stride=dt*1.36,input=hypot(x,z),u=eye[0],v=eye[2];
+ let dx=0,dz=0;
+ if(input>.07){
+  if(route.length)stopWalk();
+  const k=stride/max(1,input);
+  dx=(sin(yaw)*z+cos(yaw)*x)*k;dz=(-cos(yaw)*z+sin(yaw)*x)*k
+ }else if(route.length){
+  dx=route[0][0]-u;dz=route[0][1]-v;
+  const d=hypot(dx,dz);
+  if(d<=stride)stopWalk();
+  else{dx*=stride/d;dz*=stride/d}
+ }
+ const [a,b]=bathPoint(u+dx,v+dz),step=hypot(a-u,b-v);
+ if(step>.00001){
+  eye[0]=a;eye[2]=b;
+  const turn=atan2(a-u,b-v)-facing;
+  facing+=atan2(sin(turn),cos(turn))*min(1,dt*11);
+  const old=floor(footPhase/PI);footPhase+=step*5.6;
+  if(old!==floor(footPhase/PI)){
+   const side=old%2?1:-1;
+   waterWake.set([a+side*.14*cos(facing),b-side*.14*sin(facing),clock],old%3*3);
+   soundscape.footfall('water',side)
+  }
+ }
+ // Settle back into the pool wherever the player stops.
+ walking=mix(walking,min(1,step/(stride||1)),1-Math.exp(-dt*8));
+ eye[1]=.66+.226*walking
+}
 function enterShop(h){
  halt();stopWalk();const cam=camState.cam;
  inside=h;setPoint(...coords(h,0,1.21),-h.rot,-.084);fx('door');
@@ -25251,21 +26247,22 @@ function sitFurano(){
 }
 function stand(){seated=false;setPoint(...coords(inside,0,.82),-inside.rot,-.09)}
 function soak(){
- halt();stopWalk();soaking=true;third=true;waterTap=[bath[0],bath[1]+1.6,clock];
+ halt();stopWalk();resetWaves();soaking=true;third=true;waterTap=[bath[0],bath[1]+1.6,clock];
  setPoint(bath[0],bath[1]+1.6,0,-.222);eye[1]=.66;facing=0;
  fx('water');soundscape.update();travelPack.logFurano('换上浴衣，在飘着水汽的露天池里休息。',spring+'（虚构）');
- announce('轻点水面泛起涟漪 · 拖动环顾')
+ announce('轻点水面、用方向键或摇杆慢走，停下就能泡汤')
 }
 function leaveBath(){
- soaking=false;setPoint(bath[0],bath[1]+6.67,0,-.162);soundscape.update();fx('water')
+ halt();stopWalk();resetWaves();soaking=false;setPoint(bath[0],bath[1]+6.67,0,-.162);soundscape.update();fx('water')
 }
 function bathWelcome(){
- page('森の露天風呂　／　虚构景点',spring,'<p>经过暖帘，换上青色浴衣。池边有竹筒流水，可以坐在温泉里看雪、拍照或听一会儿水声。</p><div class="v-do">'+stampBtn('bathe','换好浴衣，入浴')+button('leave','留在岸边')+'</div><small>免费体验 · 本作虚构，与当地酒店的温泉设施无关。</small>');
+ page('森の露天風呂　／　虚构景点',spring,'<p>换上青色浴衣，轻点水面或用方向键、摇杆走到竹筒流水旁。停下就能坐在温泉里看雪、拍照或听一会儿水声。</p><div class="v-do">'+stampBtn('bathe','换好浴衣，入浴')+button('leave','留在岸边')+'</div><small>免费体验 · 本作虚构，与当地酒店的温泉设施无关。</small>');
  click('bathe',()=>{shut();soak()});click('leave',shut)
 }
 function furanoLocation(){return {inside:inside?.id,soaking,seated,clock,peakCrowd}}
 function restoreFurano(p){
  inside=p.inside?spot(p.inside):null;soaking=!!p.soaking;seated=!!p.seated;clock=p.clock;
+ resetWaves();if(soaking){walking=0;eye[1]=.66}
  peakCrowd=p.peakCrowd;skyLabels();soundscape.update();invalidate()
 }
 $('#v-near').innerHTML='<button id="act" hidden></button><button id="extra" hidden></button>';
@@ -25276,15 +26273,16 @@ function hud(){
  if(clock-lastRadar>.11||dirty){
   if(!$('#mapPane').hidden)drawMap();lastRadar=clock;soundscape.update()
  }
- $('#stop').hidden=!travelling;$('.hand').hidden=seated||soaking;
+ $('#stop').hidden=!travelling;$('.hand').hidden=seated;
  let a='',b='';actAction=extraAction=null;
- if(!transition&&!travelling){
+ if(!transition&&(!travelling||soaking)){
   if(soaking||seated){
    a=soaking?'出浴上岸':'起身';actAction=soaking?leaveBath:stand;
    b='拍张照片';extraAction=startCamera
   }else if(inside){
    let [u,v]=local(s,eye[0],eye[2]),near=v<1.06&&abs(u)<1.53;
-   a=near?(s.type==='cafe'?'向店员点单':s.type==='workshop'?'向工匠请教':'和店员交谈'):'走到柜台';
+   const craft=craftRecipes[s.type];
+   a=near?(s.type==='cafe'?'向店员点单':craft?'请教工匠 · '+craft.name:'和店员交谈'):'走到柜台';
    actAction=near?()=>travelPack.sellFurano(s):()=>{yaw=-s.rot;pitch=-.087;walkTo(...coords(s,0,.38))};
    b='出门';extraAction=()=>exitShop()
   }else if(atBath()&&eye[2]<bath[1]+9.96){
@@ -26810,7 +27808,7 @@ function skyLabels(){
 }
 
 function guide(){
- page('北海道　／　富良野','漫游指南','<p>沿木栈道自由散步，或在「逛店泡汤」中选择步行和速达。方向键、摇杆或轻点地面移动，WASD 和拖动环顾，V 切换人称。</p><p>面向小屋按 E 或点击推门，走到柜台再与店员交谈。选中的手工艺品可以旋转查看。按 B 翻背包，按 C 拍照。</p><p>在森林乐团附近转向雪地支路，穿过暖帘，在池边按 E 入浴。点水面试试涟漪，拖动看周围的雪景。选「出浴上岸」即可离开。</p><div class="v-do">'+stampBtn('map','打开地图')+button('info','还原说明')+'</div>'+button('travel','切换目的地'));
+ page('北海道　／　富良野','漫游指南','<p>沿木栈道自由散步，或在「逛店泡汤」中选择步行和速达。方向键、摇杆或轻点地面移动，WASD 和拖动环顾，V 切换人称。</p><p>面向小屋按 E 或点击推门，走到柜台再与店员交谈。在「手仕事」挑一间工坊，亲手穿鞋带、编手绳、串玻璃珠、车木碗或做银坠。做完后可转动查看，再收进背包。按 B 翻背包，按 C 拍照。</p><p>在森林乐团附近转向雪地支路，穿过暖帘，在池边按 E 入浴。点水面、推摇杆或按方向键在池里走，停下后会坐下来泡汤。选「出浴上岸」即可离开。</p><div class="v-do">'+stampBtn('map','打开地图')+button('info','还原说明')+'</div>'+button('travel','切换目的地'));
  click('travel',()=>{shut();journey.open()});click('map',showMap);click('info',about)
 }
 function about(){
@@ -26822,7 +27820,7 @@ const places=spots.map(({zh,x,z})=>[zh,x,z]),sites=spots.map(s=>[s.tx,s.tz]);
 const placeJP=spots.map(s=>s.jp),placeKana=spots.map(s=>s.kana);
 const guideOrder=['entrance','paper','owl','glass','card','bird','cafe','little','candle','stone','band','slow','onsen','silver','leather','scope','music','workshop','wood','metal'].map(id=>spot(id).index);
 const navigation=(()=>{
- const quick=[['entrance'],['cafe','tiny'],['onsen'],['silver'],['leather','tiny'],['scope','slim']].map(([id,style])=>[spot(id).index,style]);
+ const quick=[['entrance'],['cafe','tiny'],['onsen'],['workshop'],['leather','tiny'],['scope','slim']].map(([id,style])=>[spot(id).index,style]);
  const first=quick.map(([i])=>i),more=guideOrder.filter(i=>!first.includes(i));
  const labels={card:'ペーパーワーク',silver:'雪の結晶',onsen:'雪灯りの湯（架空）',workshop:'アトリエ',entrance:'入口',music:'オルゴール'};
  // Draw the paper layer just once. Mottled washes, spruce crowns, alternating
@@ -27009,9 +28007,12 @@ const {guideDialog,openGuide}=(()=>{
  const tip={
   entrance:'本图沿用 2017 年园区示意图的店名和相邻关系。店内布置与商品为模拟，今天的店铺可能已有变化。',
   stone:'回到步道，沿森林乐团一侧的路找「湯」字路牌，就能通往这次漫游专设的温泉。',
-  onsen:'穿过蓝色门帘，走到木台再入浴。泡汤时望向水面左侧，能看到水从竹筒里落下来。',
+  onsen:'穿过蓝色门帘，走到木台再入浴。点水面或用方向键、摇杆走到竹筒旁，停下来就可以坐进温泉。',
   cafe:'在门前选择进店，再去柜台点一杯烤牛奶。',
-  leather:'走进工坊选配迷你靴。想看清缝线，可以把做好的小靴子拿到背包里转一转。',
+  leather:'挑好皮革和鞋带，按顺序连接鞋孔，一路交叉穿到靴口。',
+  silver:'调整三层银枝的长度，再为六角雪花挑一颗宝石。',
+  slow:'从七种玻璃珠里选出十六颗，排成一圈。每一颗都能单独换色。',
+  wood:'把车刀拖向木坯，慢慢车出碗壁，再用砂纸打磨。',
   workshop:'从八音盒之森和木工坊之间的路口转入支路。到了工房，选两种喜欢的颜色编成一条手绳。',
   scope:'从入口经过铁匠铺，沿木栈道绕到林子里面。进屋试转万花筒，观察镜片中重复出现的花纹。'
  };
@@ -27117,7 +28118,8 @@ function move(dt){
  if(keys.size)look((key('KeyD')-key('KeyA'))*dt*1.75,(key('KeyW')-key('KeyS'))*dt*1.18);
  let step=0,dir;
  if(transition&&clock-transition.t>transition.duration)transition=null;
- if(transition||soaking||seated)return;
+ if(transition||seated)return;
+ if(soaking)return moveBath(dt,x,z);
  else if(route.length){step=follow(dt);dir=PI-yaw}
  else if(hypot(x,z)>.07){
   const l=dt*(key('ShiftLeft')||key('ShiftRight')?6.35:3.34)/max(1,hypot(x,z));
@@ -27528,16 +28530,36 @@ const keepsakeView=(()=>{
      height=.356;foot=.869;tilt=.895;angle=.19;
      if(p.type==='slow'){
       ring(.168,.868,.028);
-      for(let i=0;i<20;i++){
+      if(p.beads){
+       angle=0;tilt=1.19;
+       p.beads.forEach((color,i)=>{
+        if(!color)return;
+        const t=i*tau/16;
+        bead(-.868*sin(t),.166,-.868*cos(t),.163,color,1)
+       })
+      }else for(let i=0;i<20;i++){
        const t=i*tau/20;
        bead(.868*sin(t),.166,.868*cos(t),i%2?.108:.156,[a,b,'#5099a8',gold,'#d86b52',cream][i%6],i%6===3?2:1)
       }
      }else{
-      for(let s of pair)tube(416,t=>{
-       const R=.831+s*.039*cos(23*t*tau);
-       return [R*sin(t*tau),.118+s*.039*sin(23*t*tau),R*cos(t*tau)]
+      const end=p.progress??1;
+      if(end<1)ring(.118,.831,.011,'#bfab87',8);
+      if(end>0&&(p.made||p.study)){
+       // A three-strand braid traverses a figure eight in cross section.
+       // Independent phases let the outer strands pass over the centre.
+       for(let j=0;j<3;j++)tube(Math.ceil(440*end),t=>{
+        const phi=t*end*tau,q=phi*13+j*tau/3,R=.831+.078*sin(q);
+        return [R*sin(phi),.118+.036*sin(2*q),R*cos(phi)]
+       },.036,j===0?b:a,8)
+      }else if(end>0)for(let s of pair)tube(Math.ceil(416*end),t=>{
+       const phi=t*end*tau,R=.831+s*.039*cos(23*phi);
+       return [R*sin(phi),.118+s*.039*sin(23*phi),R*cos(phi)]
       },.042,s===1?a:b,8);
-      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.095*cos(t*tau)],.026,j%2?a:b,8);
+      if(end<1){
+       bead(.831*sin(tau*end),.118,.831*cos(tau*end),.074,gold,2);
+       break
+      }
+      for(let j=-2;j<=2;j++)tube(24,t=>[.042*j,.122+.099*sin(t*tau),.832+.123*cos(t*tau)],.026,j%2?a:b,8);
       for(let s of pair){
        tube(20,t=>[s*(.032+.294*t),.102+.067*sin(PI*t),.844+.436*t],.035,s===1?b:a,8);
        bead(.326*s,.102,1.28,.078,gold,2)
@@ -27551,6 +28573,14 @@ const keepsakeView=(()=>{
       const t=tau*j/6,at=(d,x=0)=>[d*sin(t)+x*cos(t),.904+d*cos(t)-x*sin(t),0];
       stroke(at(.081),at(.802),.038,steel,2);
       for(const s of pair){
+       if(p.branches){
+        p.branches.forEach((n,k)=>{
+         if(!n)return;
+         const d=.23+.19*k,l=.05+n*.05,q=at(d+l*.85,s*l);
+         stroke(at(d),q,.028,steel,2);bead(...q,.029,steel,2)
+        });
+        continue
+       }
        for(const d of [.372,.57]){
         stroke(at(d),at(d+.154,s*.172),.031,steel,2);
         bead(...at(d+.154,s*.172),.042,steel,2)
@@ -27559,12 +28589,12 @@ const keepsakeView=(()=>{
       }
       bead(...at(.809),.06,steel,2)
      }
-     eyelet(0,.904,0,.17,.038,steel);bead(0,.904,.037,.148,a);
+     eyelet(0,.904,0,.17,.038,steel);if(!p.branches||p.gem)bead(0,.904,.037,.148,p.gem||a);
      eyelet(0,1.848,0,.106,.026,steel);
      for(let s of pair)tube(38,t=>[s*.424*t,1.928+.33*t,.072-.151*t],.021,steel,2);break
     }
     case 'leather':{
-     height=1.825;angle=-.882;tilt=.37;
+     height=1.825;angle=p.study?-.19:-.7;tilt=p.study?.19:.37;
      oval(0,.142,.073,.491,.144,.932,dark);
      oval(0,.366,.303,.476,.319,.661,a,8);
      const collar=(u,v)=>[.428*sin(tau*u),.17+1.422*v,-.363+.479*cos(tau*u)];
@@ -27572,10 +28602,21 @@ const keepsakeView=(()=>{
      oval(0,1.577,-.363,.393,.08,.467,dark);
      tube(72,t=>collar(t,1),.081,b,8);
      tube(72,t=>[.47*cos(t*tau),.216,.071+.897*sin(t*tau)],.018,honey,8);
+     const done=Math.round((p.progress??1)*8);
+     stroke([-.164,.692,.14],[.164,.692,.14],.024,b,8);
      for(let j=0;j<5;j++)for(const s of pair){
       const y=.692+.153*j;
-      bead(.164*s,y,.086,.057,gold,2);
-      stroke([.164*s,y,.12],[-.164*s,y+.148,.12],.025,b,8)
+      eyelet(.164*s,y,.095,.043,.016);
+      if(2*j+(s>0?1:0)<done)
+       tube(14,t=>[.164*s*(1-2*t),y+.153*t,.103+(.06+s*.028)*sin(PI*t)],.024,b,8)
+     }
+     if(done===8){
+      for(const s of pair){
+       stroke([.164*s,1.304,.105],[0,1.365,.153],.023,b,8);
+       tube(22,t=>[s*.262*sin(PI*t),1.365+.064*sin(t*tau)+.021*sin(PI*t),.169+.028*sin(PI*t)],.021,b,8);
+       tube(14,t=>[s*(.19*t+.033*sin(t*PI)),1.37-.257*t,.17+.053*sin(t*PI*.5)],.021,b,8)
+      }
+      bead(0,1.365,.168,.051,b,8)
      }
      eyelet(0,1.646,-.83,.146,.029);break
     }
@@ -27610,6 +28651,16 @@ const keepsakeView=(()=>{
     }
     case 'wood':{
      height=.914;tilt=.653;foot=.52;
+     if(p.profile){
+      const wall=p.profile.map((r,j)=>[.105+.108*j,.44+.065*r]),R=wall[7][1];
+      const inside=wall.slice(1).reverse().map(([y,r])=>[y,r-.083]);
+      const tone=p.rough?['#b68b62','#b78051','#ab7040'][Math.round(3*p.progress)]||a:a;
+      tilt=p.study?.265:.56;
+      wheel([[.005,.001],[.005,.398],[.093,.398],...wall,[.884,R-.014],[.888,R-.068],...inside,[.196,.285],[.196,.001]],tone,7);
+      ring(.884,R-.041,.029,b,7);
+      if(!p.rough)ring(.099,.4,.014,honey,7);
+      break
+     }
      wheel([[.005,.001],[.005,.408],[.097,.431],[.161,.537],[.234,.695],[.361,.836],[.592,.952],[.861,1.023],[.897,1.018],[.897,.955],[.617,.886],[.398,.739],[.286,.558],[.22,.32],[.218,.001]],a,7);
      ring(.881,.987,.034,b,7);ring(.758,.998,.014,gold,2);
      for(let j=0;j<10;j++){
@@ -27865,13 +28916,16 @@ const keepsakeView=(()=>{
  }
  function stop(){
    if(!session)return;
-   session.dispose();session=null
+   session.dispose();session=null;label=null
  }
+ let label;
  function show(canvas,product){
-   stop();
+   const old=label;stop();
    const ctx=canvas.getContext('2d');
    if(!ctx)return;
-   const mesh=sculpt(product),tile=paint(product);
+   const mesh=sculpt(product);
+   const tile=product.study&&old?.canvas===canvas?old.tile:paint(product);
+   label=product.study?{canvas,tile}:null;
    let target;
    try{
     if(!gpu||gpu.g.isContextLost())gpu=makeGPU();
@@ -27882,7 +28936,7 @@ const keepsakeView=(()=>{
    }catch{target=null}
    let w=0,h=0,yaw=mesh.angle-.23,pitch=mesh.tilt,raf=0,spin=true,drag=null,born=performance.now(),previous=-100;
    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-   if(reduced){spin=false;yaw=mesh.angle}
+   if(reduced||product.study){spin=false;yaw=mesh.angle}
    function draw(){
     if(!w||!h)return;
     const {spin,projection,size,baseY}=framing(mesh,yaw,pitch,w,h);
@@ -27971,8 +29025,8 @@ const travelPack=(()=>{
  const status=$('#here');
  function directory(){
 
-   const categories=[['林の散歩','散步与休息',['entrance','onsen','stone','cafe','workshop']],['木道を行く','从入口走向石露台',shops.slice(0,8).filter(h=>h.type!=='cafe').map(h=>h.id)],['木道を戻る','沿另一侧返回',shops.slice(8,16).map(h=>h.id)]];
-   openWalkDirectory({heading:'北海道 · 富良野',title:'逛店泡汤',groups:categories.map(([name,detail,ids])=>({name,detail,items:ids.map(spot)})),
+   const categories=[['手仕事','亲手制作',['workshop','leather','wood','slow','silver']],['林の散歩','散步与休息',['entrance','onsen','stone','cafe']],['木道を行く','从入口走向石露台',shops.slice(0,8).filter(h=>h.type!=='cafe').map(h=>h.id)],['木道を戻る','沿另一侧返回',shops.slice(8,16).filter(h=>!craftRecipes[h.id]).map(h=>h.id)]];
+   openWalkDirectory({heading:'北海道 · 富良野',title:'逛店泡汤',groups:categories.map(([name,detail,ids])=>({name,detail,items:ids.map(id=>craftRecipes[id]?{...spot(id),zh:spot(id).zh+' · '+craftRecipes[id].name}:spot(id))})),
      glyph:s=>'<span class="v-glyph">'+(s.id==='onsen'?'♨':s.short[0])+'</span>',move:(id,walk)=>go(spot(id),walk),
      help:'点「步行」沿栈道过去，或选「前往」直接抵达。面向门口按 E 推门，走到柜台与店员交谈。',page,body,button,pack})
  }
@@ -28118,21 +29172,7 @@ const travelPack=(()=>{
  }
 // Only variant IDs, counts and dated purchases are persisted. Descriptions,
 // colors and models are derived afresh in every city, including on restore.
-function furanoProduct(id){
- if(typeof id!=='string')return null;
- const [type,x,y]=id.split('.');
- const row=furanoCatalog.find(r=>r[0]===type);
- if(!row)return null;
- const [,,,,shop,,,,jp,title,price,base,trim,story]=row;
- const custom=type==='workshop'||type==='leather',wearable=custom||type==='silver';
- const colors=[base,trim,'#25615c','#3a5879','#c75a4c','#ffedd1'];
- if(custom){
-  if(x===undefined&&y===undefined)return furanoProduct(type+'.0.1');
-  if(id!==[type,x,y].join('.')||!/^\d$/.test(x)||!/^\d$/.test(y)||x===y||!colors[x]||!colors[y])return null
- }else if(id!==type)return null;
- return {kind:'furano',id,type,shop,jp,title,price,story,custom,wearable,colors,
-  color:custom?colors[x]:base,accent:custom?colors[y]:trim}
-}
+function furanoProduct(id){return describeKeepsake(id)}
 function restoreFuranoBag(prev){
  const f=state.furano;
  for(const [id,item] of Object.entries(prev.items||{})){
@@ -28147,6 +29187,7 @@ function restoreFuranoBag(prev){
 function logFurano(note,at){chronicle(note,'富良野 · '+(at||status.textContent))}
 function furanoWear(){return state.furano.wear?furanoProduct(state.furano.wear):null}
 function furanoIcon(p){
+ if(p.made||p.custom)return handmadeIcon(p);
  if(p.type==='cafe'||p.type==='wood')return icon('cup',p.color,p.accent);
  const path=p.type==='silver'?'M20 5v32M6 13l28 16M6 29l28-16M16 8l4 4 4-4M16 34l4-4 4 4M7 18l6-1-1-6M28 31l-1-6 6-1M7 24l6 1-1 6M28 11l-1 6 6 1':'';
  const art=path?'<path d="'+path+'" stroke="'+p.accent+'" stroke-width="2.5" fill="none"/><circle cx="20" cy="21" r="5" fill="'+p.color+'"/>':
@@ -28158,7 +29199,7 @@ function furanoCards(){
  return Object.keys(bag.items).reverse().map(id=>{
   const p=furanoProduct(id),o=bag.items[id];
   const status=id===bag.wear?'已佩戴':o.tasted>=o.count?'已品尝':'× '+o.count;
-  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,'富良野 · '+p.jp)+'</span><small>'+status+'</small></button>'
+  return '<button class="v-item" data-furano="'+id+'">'+furanoIcon(p)+'<span>'+alt(p.title,(p.made?'我的手作':'富良野')+' · '+p.jp)+'</span><small>'+status+'</small></button>'
  }).join('')
 }
 function furanoScene(p,content,previous,scope=false){
@@ -28175,17 +29216,16 @@ function sellFurano(h){
 }
 function furanoCounter(p){
  const boot=p.type==='leather',drink=p.type==='cafe',scope=p.type==='scope';
- const words=boot?'挑一块皮革，再选一根鞋带。换个颜色，就能看见配好的小靴子。':
-  p.custom?'选两种颜色，让线绳轮流压过彼此，最后把绳结收紧。':
-  drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
- const action=p.custom?(boot?'穿好鞋带':'编好绳结'):drink?'点一杯':'结账';
+ const recipe=craftRecipes[p.type];
+ const words=recipe?recipe.hint:drink?'这杯烤牛奶只有表面烤过，牛奶还是凉的。要不要去窗边坐坐？':p.story;
+ const action=recipe?'动手'+recipe.name:drink?'点一杯':'结账';
  const colors=['原色','蜜糖','松绿','靛蓝','珊瑚','象牙'];
  const swatches=p.custom?'<div class="f-swatches">'+(boot?['皮革','鞋带']:['主线','配线']).map((label,k)=>
   '<div><span>'+label+'</span>'+p.colors.map((color,i)=>'<button type="button" data-thread="'+k+'" data-tone="'+i+'" style="--tone:'+color+'" aria-pressed="'+(color===(k?p.accent:p.color))+'" aria-label="'+label+' · '+colors[i]+'"></button>').join('')+'</div>').join('')+'</div>':'';
  const info='<div class="v-overline" lang="ja">いらっしゃいませ　·　店員</div><h3 lang="ja">'+p.jp+'</h3><p>'+words+'</p>';
- const tools=scope?button('look','试试万花筒','v-soft'):'';
+ const tools=recipe&&!p.custom?button('ready','买成品','v-soft'):scope?button('look','试试万花筒','v-soft'):'';
  const view=button('owned',drink?'看看已点的牛奶':'看背包里的同款','v-plain');
- const c=furanoScene(p,info+swatches+'<div class="v-do">'+tools+stampBtn('pay',action+' · '+cash(p.price))+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
+ const c=furanoScene(p,info+swatches+'<div class="v-do">'+stampBtn('pay',action+' · '+cash(p.price))+tools+'</div><small>模拟体验 · 使用虚拟日元</small>'+view,shut);
  const owned=$('#v-owned');owned.hidden=!state.furano.items[p.id];
  let chosen=p;
  for(const slot of body.querySelectorAll('[data-thread]'))slot.onclick=()=>{
@@ -28204,33 +29244,17 @@ function furanoCounter(p){
  const refresh=()=>pay.textContent=journey.balance()<p.price?'免费补至 ¥30,000':action+' · '+cash(p.price);
  money.onclick=()=>{refill();refresh()};refresh();
  const tok=version;
+ click('ready',()=>{if(tok===version)buyFurano(chosen)});
  click('pay',()=>{
   if(tok!==version)return;
   state.balance=journey.balance();
   if(state.balance<p.price){refill();refresh();return}
-  if(chosen.custom){furanoCraft(chosen);return}
+  if(recipe){furanoCraft(chosen);return}
   buyFurano(chosen)
  })
 }
 function furanoCraft(p){
- const boot=p.type==='leather';
- const steps=boot?['交叉穿过鞋孔','拉紧鞋带','系好蝴蝶结']:['交叠主线','绕过配线','收紧绳结'];
- furanoScene(p,'<div class="v-overline">手仕事　·　'+p.jp+'</div><h3>一起动手做</h3><div class="f-loom" aria-hidden="true">'+
-  steps.map((s,i)=>'<i style="--thread:'+p.color+';--other:'+p.accent+'"></i>').join('')+
-  '</div><p aria-live="polite" id="v-step"></p>'+stampBtn('craft',steps[0])+'<small>完成后付款 · '+cash(p.price)+'</small>',()=>furanoCounter(p));
- const tok=version,btn=$('#v-craft'),label=$('#v-step'),links=body.querySelectorAll('.f-loom i');
- let done=0;
- function next(){
-  const ready=done===steps.length;
-  label.textContent=ready?'做好了，转过来看看另一面吧。':'第 '+(done+1)+' 步　/　'+steps.length;
-  btn.textContent=ready?'结账 · '+cash(p.price):steps[done]
- }
- next();
- btn.onclick=()=>{
-  if(tok!==version)return;
-  if(done===steps.length){buyFurano(p);return}
-  links[done++].classList.add('f-done');fx('paper');next()
- }
+ openCraftBench(p,{page,body,version:()=>version,back:()=>furanoCounter(p),fx,checkout:buyFurano,cash,view:keepsakeView,stampBtn})
 }
 function buyFurano(p){
  state.balance=journey.balance();
@@ -28247,10 +29271,12 @@ function inspectFurano(id,fresh=false){
  const seat=drink&&inFurano&&inside?.type==='cafe';
  const use=p.wearable?stampBtn('use',on?'取下收好':p.type==='silver'?'戴上银坠':'系在背包上'):'';
  const extra=drink?(tasted?'<small>已品尝</small>':button('taste','喝一口'))+(seat?stampBtn('sit','去窗边坐坐'):''):p.type==='scope'?stampBtn('look','转动万花筒'):'';
- const badge=fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count;
- const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
+ const badge=(p.made?'我的手作 · ':'')+(fresh?'已收进背包　·　−'+cash(p.price):'北海道　富良野　·　× '+o.count);
+ const again=p.made&&inFurano&&inside?.type===p.type?button('again','再做一件','v-soft'):'';
+ const info='<div class="v-overline">'+badge+'</div><h3 lang="ja">'+p.jp+'</h3><p>'+(p.made?craftRecipes[p.type].finish:fresh?'谢谢光临。小票和这件纪念品都已收好，去下一座城市也能带着。':p.story)+'</p>';
  const list=()=>pack('items');
- furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ furanoScene({...p,tasted},info+'<div class="v-do">'+use+extra+again+'</div><div class="v-do">'+button('mybag','旅行背包')+button('finish','继续漫游','v-plain')+'</div>',list);
+ click('again',()=>furanoCounter(furanoProduct(p.type)));
  click('mybag',list);click('finish',shut);
  click('look',()=>furanoScope(()=>inspectFurano(id)));
  click('sit',()=>{shut();sitFurano()});
@@ -28326,7 +29352,7 @@ function travelReceipts(){
  for(const o of tokyoBag.orders||[])add(o,icon('cup','#54798c','#e3be8a'),o.title,'東京 · '+o.at);
  for(const o of state.furano.orders){
   const p=furanoProduct(o.id);
-  add(o,furanoIcon(p),p.title,'富良野 · '+p.shop)
+  add(o,furanoIcon(p),(p.made?'手作 · ':'')+p.title,'富良野 · '+p.shop)
  }
  for(const o of state.orders){
   const p=product(o.id),s=stop(o.id)||stops.find(a=>a.kind===p.kind);
@@ -28521,7 +29547,7 @@ function travelReceipts(){
  }
  function journal(){
    const log=[...(tokyoBag.log||[]),...Object.values(state.trail),...state.notes,...state.actions.map(o=>({at:stop(o.id).jp,t:o.t,note:o.id==='water'?'用长柄勺接了一勺音羽泉水。':'在本堂投币，合掌祈愿。'})),
-    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:(p.custom?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
+    ...state.furano.orders.map(o=>{const p=furanoProduct(o.id);return {at:'富良野 · '+p.shop,t:o.t,note:((p.custom||p.made)?'亲手做了':p.type==='cafe'?'点了一杯':'带回了')+p.title+'。'}}),
     ...state.orders.filter(o=>product(o.id)).map(o=>{const p=product(o.id);return {at:stops.find(s=>s.kind===p.kind).jp,t:o.t,note:(p.kind==='charm'?'请了一枚御守 · ':'带回了')+p.zh+'。'}}),
     ...state.lots.map(l=>({at:'本堂',t:l.t,note:'展开了第'+digits(l.n)+'番签纸。'}))].sort((a,b)=>b.t-a.t);
    let last='';
@@ -28692,6 +29718,7 @@ file.onchange=()=>generate(file.files[0]);
 try{
  compile();ready=true;resize();
  new ResizeObserver(resize).observe(canvas);facing=PI-yaw;skyLabels();
+ if(!life.travelled&&location.hash==='#craft'){const s=spot('workshop');setPoint(s.x,s.z,0);aim(s)}
  if(!life.travelled&&location.hash==='#onsen'){let s=spot('onsen');setPoint(s.x,s.z,0,-.175)}
  draw();
  $('#loader').hidden=true;
