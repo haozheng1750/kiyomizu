@@ -13554,6 +13554,10 @@ function draw(){
  gl.useProgram(sky);set3(sky,'sun',sun);attrib(sky,'dusk',dusk);attrib(sky,'cloudTime',clock);
  gl.useProgram(scene);attrib(scene,'tick',clock);attrib(scene,'snow',+snow);attrib(scene,'season',season);attrib(scene,'haze',mist?.016:rain?.0062:snow?.0068:.00275);set3(scene,'cam',cam);attrib(scene,'res',canvas.width,canvas.height);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,signTex);
+ const renderMesh=m=>{
+   gl.bindVertexArray(m.vao);
+   gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,m.total)
+ };
  const pass=reflection=>{
    gl.bindFramebuffer(gl.FRAMEBUFFER,reflection?fb:null);
    gl.viewport(0,0,reflection?mw:canvas.width,reflection?mh:canvas.height);
@@ -13561,10 +13565,15 @@ function draw(){
    gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    if(!reflection){gl.useProgram(sky);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)}
    gl.useProgram(scene);attrib(scene,'reflectY',reflection?-1:1);
-   if(!reflection&&eye[1]>15){
-     gl.bindVertexArray(farMesh.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,farMesh.count,farMesh.total)
+   if(!reflection&&eye[1]>15)renderMesh(farMesh);
+   for(const m of group)if(m!==shadeHero)renderMesh(m);
+   // Upper-floor meshes are submitted after the traveller. Blend the contact
+   // shadow onto the finished floor, keeping depth tests for shoes and furniture.
+   if(!reflection&&group.has(shadeHero)){
+     gl.depthMask(false);
+     renderMesh(shadeHero);
+     gl.depthMask(true)
    }
-   for(let m of group){gl.bindVertexArray(m.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,m.total)}
  };
  if((wet>0||day<.92)&&!high())pass(true);pass(false);
  night.draw(camState,day,clock);
